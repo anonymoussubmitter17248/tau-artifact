@@ -1,0 +1,132 @@
+{
+  "0.001": {
+    "kind": "quantized_centered_affine",
+    "name": "selected_q5_k10_affine_direct_tr",
+    "input_frac_bits": 12,
+    "quantized_frac_bits": 5,
+    "trunc_bits": 7,
+    "trunc_digit_bits_direct": 7,
+    "trunc_digit_bits_low": 4,
+    "compare_ring_bits": 13,
+    "compare_digit_bits": 6,
+    "poly_degree": 1,
+    "breakpoints_code": [
+      -128,
+      -102,
+      -77,
+      -51,
+      -26,
+      0,
+      26,
+      51,
+      77,
+      102,
+      128
+    ],
+    "segments": [
+      {
+        "center_code": 0,
+        "coefficients_q12": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "center_code": -116,
+        "coefficients_q12": [
+          0,
+          0,
+          -3
+        ]
+      },
+      {
+        "center_code": -90,
+        "coefficients_q12": [
+          0,
+          -3,
+          -34
+        ]
+      },
+      {
+        "center_code": -64,
+        "coefficients_q12": [
+          0,
+          -11,
+          -204
+        ]
+      },
+      {
+        "center_code": -39,
+        "coefficients_q12": [
+          0,
+          -14,
+          -552
+        ]
+      },
+      {
+        "center_code": -14,
+        "coefficients_q12": [
+          0,
+          26,
+          -508
+        ]
+      },
+      {
+        "center_code": 12,
+        "coefficients_q12": [
+          0,
+          102,
+          1118
+        ]
+      },
+      {
+        "center_code": 38,
+        "coefficients_q12": [
+          0,
+          142,
+          4375
+        ]
+      },
+      {
+        "center_code": 64,
+        "coefficients_q12": [
+          0,
+          139,
+          8063
+        ]
+      },
+      {
+        "center_code": 89,
+        "coefficients_q12": [
+          0,
+          131,
+          11421
+        ]
+      },
+      {
+        "center_code": 114,
+        "coefficients_q12": [
+          0,
+          128,
+          14652
+        ]
+      },
+      {
+        "center_code": 0,
+        "coefficients_q12": [
+          0,
+          128,
+          0
+        ]
+      }
+    ],
+    "search_estimate_affine": {
+      "rounds": 6,
+      "online_bits_per_party": 177,
+      "preproc_bits_per_party": 2811,
+      "avg_ulp": 29.976767733688124,
+      "max_ulp": 189.91132027623007
+    }
+  }
+}

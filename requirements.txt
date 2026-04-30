@@ -1,0 +1,7 @@
+numpy
+torch
+transformers
+datasets==2.20.0
+evaluate==0.4.2
+sentencepiece
+scikit-learn

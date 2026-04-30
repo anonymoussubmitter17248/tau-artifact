@@ -1,0 +1,175 @@
+{
+  "default": {
+    "kind": "quantized_centered_affine",
+    "name": "selected_q6_k12_affine_uniform",
+    "input_frac_bits": 12,
+    "quantized_frac_bits": 6,
+    "trunc_bits": 6,
+    "trunc_digit_bits_direct": 6,
+    "trunc_digit_bits_low": 4,
+    "compare_ring_bits": 14,
+    "compare_digit_bits": 6,
+    "poly_degree": 1,
+    "breakpoints_code": [
+      -256,
+      -213,
+      -171,
+      -128,
+      -85,
+      -43,
+      0,
+      43,
+      85,
+      128,
+      171,
+      213,
+      256
+    ],
+    "segments": [
+      {
+        "center_code": 0,
+        "coefficients_q12": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "center_code": -235,
+        "coefficients_q12": [
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "center_code": -192,
+        "coefficients_q12": [
+          0,
+          -1,
+          -19
+        ]
+      },
+      {
+        "center_code": -150,
+        "coefficients_q12": [
+          0,
+          -3,
+          -100
+        ]
+      },
+      {
+        "center_code": -107,
+        "coefficients_q12": [
+          0,
+          -7,
+          -333
+        ]
+      },
+      {
+        "center_code": -64,
+        "coefficients_q12": [
+          0,
+          -5,
+          -634
+        ]
+      },
+      {
+        "center_code": -22,
+        "coefficients_q12": [
+          0,
+          16,
+          -453
+        ]
+      },
+      {
+        "center_code": 21,
+        "coefficients_q12": [
+          0,
+          48,
+          923
+        ]
+      },
+      {
+        "center_code": 64,
+        "coefficients_q12": [
+          0,
+          69,
+          3498
+        ]
+      },
+      {
+        "center_code": 106,
+        "coefficients_q12": [
+          0,
+          71,
+          6482
+        ]
+      },
+      {
+        "center_code": 149,
+        "coefficients_q12": [
+          0,
+          67,
+          9467
+        ]
+      },
+      {
+        "center_code": 192,
+        "coefficients_q12": [
+          0,
+          65,
+          12301
+        ]
+      },
+      {
+        "center_code": 234,
+        "coefficients_q12": [
+          0,
+          64,
+          15005
+        ]
+      },
+      {
+        "center_code": 0,
+        "coefficients_q12": [
+          0,
+          64,
+          0
+        ]
+      }
+    ]
+  },
+  "layers": {
+    "0": {
+      "compare_ring_bits": 12
+    },
+    "1": {
+      "compare_ring_bits": 13
+    },
+    "3": {
+      "compare_ring_bits": 12
+    },
+    "4": {
+      "compare_ring_bits": 11
+    },
+    "5": {
+      "compare_ring_bits": 11
+    },
+    "6": {
+      "compare_ring_bits": 11
+    },
+    "7": {
+      "compare_ring_bits": 11
+    },
+    "8": {
+      "compare_ring_bits": 11
+    },
+    "9": {
+      "compare_ring_bits": 12
+    },
+    "10": {
+      "compare_ring_bits": 12
+    }
+  }
+}

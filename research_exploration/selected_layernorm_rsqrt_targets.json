@@ -1,0 +1,2942 @@
+{
+  "0.001": {
+    "kind": "folded_structured_normalized",
+    "frac_bits": 12,
+    "rsqrt_input_frac_bits": 24,
+    "hidden_dim": 768,
+    "eps": 1e-05,
+    "quantized_frac_bits": 12,
+    "mean_inv_frac_bits": 15,
+    "mean_trunc_digit_bits": 5,
+    "trunc_bits": 12,
+    "trunc_digit_bits": 6,
+    "final_trunc_digit_bits": 6,
+    "compare_ring_bits": 37,
+    "compare_digit_bits": 6,
+    "normalized_breakpoints_code": [
+      4096,
+      4240,
+      4419,
+      4604,
+      4767,
+      4965,
+      5208,
+      5483,
+      5778,
+      6057,
+      6381,
+      6644,
+      6937,
+      7193,
+      7523,
+      7851,
+      8192
+    ],
+    "breakpoints_code": [
+      51048,
+      53152,
+      55496,
+      57544,
+      60184,
+      62808,
+      65536,
+      67840,
+      70704,
+      73664,
+      76272,
+      79440,
+      83328,
+      87728,
+      92448,
+      96912,
+      102096,
+      106304,
+      110992,
+      115088,
+      120368,
+      125616,
+      131072,
+      135680,
+      141408,
+      147328,
+      152544,
+      158880,
+      166656,
+      175456,
+      184896,
+      193824,
+      204192,
+      212608,
+      221984,
+      230176,
+      240736,
+      251232,
+      262144,
+      271360,
+      282816,
+      294656,
+      305088,
+      317760,
+      333312,
+      350912,
+      369792,
+      387648,
+      408384,
+      425216,
+      443968,
+      460352,
+      481472,
+      502464,
+      524288,
+      542720,
+      565632,
+      589312,
+      610176,
+      635520,
+      666624,
+      701824,
+      739584,
+      775296,
+      816768,
+      850432,
+      887936,
+      920704,
+      962944,
+      1004928,
+      1048576,
+      1085440,
+      1131264,
+      1178624,
+      1220352,
+      1271040,
+      1333248,
+      1403648,
+      1479168,
+      1550592,
+      1633536,
+      1700864,
+      1775872,
+      1841408,
+      1925888,
+      2009856,
+      2097152,
+      2170880,
+      2262528,
+      2357248,
+      2440704,
+      2542080,
+      2666496,
+      2807296,
+      2958336,
+      3101184,
+      3267072,
+      3401728,
+      3551744,
+      3682816,
+      3851776,
+      4019712,
+      4194304,
+      4341760,
+      4525056,
+      4714496,
+      4881408,
+      5084160,
+      5332992,
+      5614592,
+      5916672,
+      6202368,
+      6534144,
+      6803456,
+      7103488,
+      7365632,
+      7703552,
+      8039424,
+      8388608,
+      8683520,
+      9050112,
+      9428992,
+      9762816,
+      10168320,
+      10665984,
+      11229184,
+      11833344,
+      12404736,
+      13068288,
+      13606912,
+      14206976,
+      14731264,
+      15407104,
+      16078848,
+      16777216,
+      17367040,
+      18100224,
+      18857984,
+      19525632,
+      20336640,
+      21331968,
+      22458368,
+      23666688,
+      24809472,
+      26136576,
+      27213824,
+      28413952,
+      29462528,
+      30814208,
+      32157696,
+      33554432,
+      34734080,
+      36200448,
+      37715968,
+      39051264,
+      40673280,
+      42663936,
+      44916736,
+      47333376,
+      49618944,
+      52273152,
+      54427648,
+      56827904,
+      58925056,
+      61628416,
+      64315392,
+      67108864,
+      69468160,
+      72400896,
+      75431936,
+      78102528,
+      81346560,
+      85327872,
+      89833472,
+      94666752,
+      99237888,
+      104546304,
+      108855296,
+      113655808,
+      117850112,
+      123256832,
+      128630784,
+      134217728,
+      138936320,
+      144801792,
+      150863872,
+      156205056,
+      162693120,
+      170655744,
+      179666944,
+      189333504,
+      198475776,
+      209092608,
+      217710592,
+      227311616,
+      235700224,
+      246513664,
+      257261568,
+      268435456,
+      277872640,
+      289603584,
+      301727744,
+      312410112,
+      325386240,
+      341311488,
+      359333888,
+      378667008,
+      396951552,
+      418185216,
+      435421184,
+      454623232,
+      471400448,
+      493027328,
+      514523136,
+      536870912,
+      555745280,
+      579207168,
+      603455488,
+      624820224,
+      650772480,
+      682622976,
+      718667776,
+      757334016,
+      793903104,
+      836370432,
+      870842368,
+      909246464,
+      942800896,
+      986054656,
+      1029046272,
+      1073741824,
+      1111490560,
+      1158414336,
+      1206910976,
+      1249640448,
+      1301544960,
+      1365245952,
+      1437335552,
+      1514668032,
+      1587806208,
+      1672740864,
+      1741684736,
+      1818492928,
+      1885601792,
+      1972109312,
+      2058092544,
+      2147483648,
+      2222981120,
+      2316828672,
+      2413821952,
+      2499280896,
+      2603089920,
+      2730491904,
+      2874671104,
+      3029336064,
+      3175612416,
+      3345481728,
+      3483369472,
+      3636985856,
+      3771203584,
+      3944218624,
+      4116185088,
+      4294967296,
+      4445962240,
+      4633657344,
+      4827643904,
+      4998561792,
+      5206179840,
+      5460983808,
+      5749342208,
+      6058672128,
+      6351224832,
+      6690963456,
+      6966738944,
+      7273971712,
+      7542407168,
+      7888437248,
+      8232370176,
+      8589934592,
+      8891924480,
+      9267314688,
+      9655287808,
+      9997123584,
+      10412359680,
+      10921967616,
+      11498684416,
+      12117344256,
+      12702449664,
+      13381926912,
+      13933477888,
+      14547943424,
+      15084814336,
+      15776874496,
+      16464740352,
+      17179869184,
+      17783848960,
+      18534629376,
+      19310575616,
+      19994247168,
+      20824719360,
+      21843935232,
+      22997368832,
+      24234688512,
+      25404899328,
+      26763853824,
+      27866955776,
+      29095886848,
+      30169628672,
+      31553748992,
+      32929480704,
+      34359738368,
+      35567697920,
+      37069258752,
+      38621151232,
+      39988494336,
+      41649438720,
+      43687870464,
+      45994737664,
+      48469377024,
+      50809798656
+    ],
+    "segments": [
+      {
+        "left_code": 49183,
+        "right_code": 51048,
+        "center_code": 50115,
+        "coefficients_q12": [
+          32453
+        ]
+      },
+      {
+        "left_code": 51048,
+        "right_code": 53152,
+        "center_code": 52100,
+        "coefficients_q12": [
+          31829
+        ]
+      },
+      {
+        "left_code": 53152,
+        "right_code": 55496,
+        "center_code": 54324,
+        "coefficients_q12": [
+          31171
+        ]
+      },
+      {
+        "left_code": 55496,
+        "right_code": 57544,
+        "center_code": 56520,
+        "coefficients_q12": [
+          30559
+        ]
+      },
+      {
+        "left_code": 57544,
+        "right_code": 60184,
+        "center_code": 58864,
+        "coefficients_q12": [
+          29945
+        ]
+      },
+      {
+        "left_code": 60184,
+        "right_code": 62808,
+        "center_code": 61496,
+        "coefficients_q12": [
+          29297
+        ]
+      },
+      {
+        "left_code": 62808,
+        "right_code": 65536,
+        "center_code": 64172,
+        "coefficients_q12": [
+          28680
+        ]
+      },
+      {
+        "left_code": 65536,
+        "right_code": 67840,
+        "center_code": 66688,
+        "coefficients_q12": [
+          28133
+        ]
+      },
+      {
+        "left_code": 67840,
+        "right_code": 70704,
+        "center_code": 69272,
+        "coefficients_q12": [
+          27604
+        ]
+      },
+      {
+        "left_code": 70704,
+        "right_code": 73664,
+        "center_code": 72184,
+        "coefficients_q12": [
+          27041
+        ]
+      },
+      {
+        "left_code": 73664,
+        "right_code": 76272,
+        "center_code": 74968,
+        "coefficients_q12": [
+          26534
+        ]
+      },
+      {
+        "left_code": 76272,
+        "right_code": 79440,
+        "center_code": 77856,
+        "coefficients_q12": [
+          26037
+        ]
+      },
+      {
+        "left_code": 79440,
+        "right_code": 83328,
+        "center_code": 81384,
+        "coefficients_q12": [
+          25467
+        ]
+      },
+      {
+        "left_code": 83328,
+        "right_code": 87728,
+        "center_code": 85528,
+        "coefficients_q12": [
+          24843
+        ]
+      },
+      {
+        "left_code": 87728,
+        "right_code": 92448,
+        "center_code": 90307,
+        "coefficients_q12": [
+          24180
+        ]
+      },
+      {
+        "left_code": 92448,
+        "right_code": 96912,
+        "center_code": 95407,
+        "coefficients_q12": [
+          23522
+        ]
+      },
+      {
+        "left_code": 96912,
+        "right_code": 102096,
+        "center_code": 98616,
+        "coefficients_q12": [
+          23136
+        ]
+      },
+      {
+        "left_code": 102096,
+        "right_code": 106304,
+        "center_code": 104572,
+        "coefficients_q12": [
+          22468
+        ]
+      },
+      {
+        "left_code": 106304,
+        "right_code": 110992,
+        "center_code": 108440,
+        "coefficients_q12": [
+          22063
+        ]
+      },
+      {
+        "left_code": 110992,
+        "right_code": 115088,
+        "center_code": 113258,
+        "coefficients_q12": [
+          21588
+        ]
+      },
+      {
+        "left_code": 115088,
+        "right_code": 120368,
+        "center_code": 118169,
+        "coefficients_q12": [
+          21135
+        ]
+      },
+      {
+        "left_code": 120368,
+        "right_code": 125616,
+        "center_code": 123257,
+        "coefficients_q12": [
+          20694
+        ]
+      },
+      {
+        "left_code": 125616,
+        "right_code": 131072,
+        "center_code": 127699,
+        "coefficients_q12": [
+          20331
+        ]
+      },
+      {
+        "left_code": 131072,
+        "right_code": 135680,
+        "center_code": 133609,
+        "coefficients_q12": [
+          19876
+        ]
+      },
+      {
+        "left_code": 135680,
+        "right_code": 141408,
+        "center_code": 138081,
+        "coefficients_q12": [
+          19552
+        ]
+      },
+      {
+        "left_code": 141408,
+        "right_code": 147328,
+        "center_code": 144348,
+        "coefficients_q12": [
+          19123
+        ]
+      },
+      {
+        "left_code": 147328,
+        "right_code": 152544,
+        "center_code": 149598,
+        "coefficients_q12": [
+          18784
+        ]
+      },
+      {
+        "left_code": 152544,
+        "right_code": 158880,
+        "center_code": 155145,
+        "coefficients_q12": [
+          18445
+        ]
+      },
+      {
+        "left_code": 158880,
+        "right_code": 166656,
+        "center_code": 162768,
+        "coefficients_q12": [
+          18008
+        ]
+      },
+      {
+        "left_code": 166656,
+        "right_code": 175456,
+        "center_code": 171056,
+        "coefficients_q12": [
+          17567
+        ]
+      },
+      {
+        "left_code": 175456,
+        "right_code": 184896,
+        "center_code": 180176,
+        "coefficients_q12": [
+          17116
+        ]
+      },
+      {
+        "left_code": 184896,
+        "right_code": 193824,
+        "center_code": 189360,
+        "coefficients_q12": [
+          16696
+        ]
+      },
+      {
+        "left_code": 193824,
+        "right_code": 204192,
+        "center_code": 199008,
+        "coefficients_q12": [
+          16286
+        ]
+      },
+      {
+        "left_code": 204192,
+        "right_code": 212608,
+        "center_code": 208400,
+        "coefficients_q12": [
+          15915
+        ]
+      },
+      {
+        "left_code": 212608,
+        "right_code": 221984,
+        "center_code": 217296,
+        "coefficients_q12": [
+          15585
+        ]
+      },
+      {
+        "left_code": 221984,
+        "right_code": 230176,
+        "center_code": 226080,
+        "coefficients_q12": [
+          15279
+        ]
+      },
+      {
+        "left_code": 230176,
+        "right_code": 240736,
+        "center_code": 235456,
+        "coefficients_q12": [
+          14972
+        ]
+      },
+      {
+        "left_code": 240736,
+        "right_code": 251232,
+        "center_code": 245984,
+        "coefficients_q12": [
+          14648
+        ]
+      },
+      {
+        "left_code": 251232,
+        "right_code": 262144,
+        "center_code": 256688,
+        "coefficients_q12": [
+          14340
+        ]
+      },
+      {
+        "left_code": 262144,
+        "right_code": 271360,
+        "center_code": 266752,
+        "coefficients_q12": [
+          14066
+        ]
+      },
+      {
+        "left_code": 271360,
+        "right_code": 282816,
+        "center_code": 277088,
+        "coefficients_q12": [
+          13802
+        ]
+      },
+      {
+        "left_code": 282816,
+        "right_code": 294656,
+        "center_code": 288736,
+        "coefficients_q12": [
+          13521
+        ]
+      },
+      {
+        "left_code": 294656,
+        "right_code": 305088,
+        "center_code": 299872,
+        "coefficients_q12": [
+          13267
+        ]
+      },
+      {
+        "left_code": 305088,
+        "right_code": 317760,
+        "center_code": 311424,
+        "coefficients_q12": [
+          13019
+        ]
+      },
+      {
+        "left_code": 317760,
+        "right_code": 333312,
+        "center_code": 325536,
+        "coefficients_q12": [
+          12734
+        ]
+      },
+      {
+        "left_code": 333312,
+        "right_code": 350912,
+        "center_code": 342112,
+        "coefficients_q12": [
+          12421
+        ]
+      },
+      {
+        "left_code": 350912,
+        "right_code": 369792,
+        "center_code": 360352,
+        "coefficients_q12": [
+          12103
+        ]
+      },
+      {
+        "left_code": 369792,
+        "right_code": 387648,
+        "center_code": 378720,
+        "coefficients_q12": [
+          11806
+        ]
+      },
+      {
+        "left_code": 387648,
+        "right_code": 408384,
+        "center_code": 398016,
+        "coefficients_q12": [
+          11516
+        ]
+      },
+      {
+        "left_code": 408384,
+        "right_code": 425216,
+        "center_code": 418776,
+        "coefficients_q12": [
+          11227
+        ]
+      },
+      {
+        "left_code": 425216,
+        "right_code": 443968,
+        "center_code": 431476,
+        "coefficients_q12": [
+          11061
+        ]
+      },
+      {
+        "left_code": 443968,
+        "right_code": 460352,
+        "center_code": 454847,
+        "coefficients_q12": [
+          10773
+        ]
+      },
+      {
+        "left_code": 460352,
+        "right_code": 481472,
+        "center_code": 470912,
+        "coefficients_q12": [
+          10587
+        ]
+      },
+      {
+        "left_code": 481472,
+        "right_code": 502464,
+        "center_code": 489459,
+        "coefficients_q12": [
+          10385
+        ]
+      },
+      {
+        "left_code": 502464,
+        "right_code": 524288,
+        "center_code": 513376,
+        "coefficients_q12": [
+          10140
+        ]
+      },
+      {
+        "left_code": 524288,
+        "right_code": 542720,
+        "center_code": 533504,
+        "coefficients_q12": [
+          9946
+        ]
+      },
+      {
+        "left_code": 542720,
+        "right_code": 565632,
+        "center_code": 554176,
+        "coefficients_q12": [
+          9759
+        ]
+      },
+      {
+        "left_code": 565632,
+        "right_code": 589312,
+        "center_code": 577472,
+        "coefficients_q12": [
+          9560
+        ]
+      },
+      {
+        "left_code": 589312,
+        "right_code": 610176,
+        "center_code": 599744,
+        "coefficients_q12": [
+          9381
+        ]
+      },
+      {
+        "left_code": 610176,
+        "right_code": 635520,
+        "center_code": 622848,
+        "coefficients_q12": [
+          9206
+        ]
+      },
+      {
+        "left_code": 635520,
+        "right_code": 666624,
+        "center_code": 651072,
+        "coefficients_q12": [
+          9004
+        ]
+      },
+      {
+        "left_code": 666624,
+        "right_code": 701824,
+        "center_code": 684224,
+        "coefficients_q12": [
+          8783
+        ]
+      },
+      {
+        "left_code": 701824,
+        "right_code": 739584,
+        "center_code": 720704,
+        "coefficients_q12": [
+          8558
+        ]
+      },
+      {
+        "left_code": 739584,
+        "right_code": 775296,
+        "center_code": 757440,
+        "coefficients_q12": [
+          8348
+        ]
+      },
+      {
+        "left_code": 775296,
+        "right_code": 816768,
+        "center_code": 796032,
+        "coefficients_q12": [
+          8143
+        ]
+      },
+      {
+        "left_code": 816768,
+        "right_code": 850432,
+        "center_code": 833600,
+        "coefficients_q12": [
+          7957
+        ]
+      },
+      {
+        "left_code": 850432,
+        "right_code": 887936,
+        "center_code": 869184,
+        "coefficients_q12": [
+          7793
+        ]
+      },
+      {
+        "left_code": 887936,
+        "right_code": 920704,
+        "center_code": 904320,
+        "coefficients_q12": [
+          7640
+        ]
+      },
+      {
+        "left_code": 920704,
+        "right_code": 962944,
+        "center_code": 941824,
+        "coefficients_q12": [
+          7486
+        ]
+      },
+      {
+        "left_code": 962944,
+        "right_code": 1004928,
+        "center_code": 983936,
+        "coefficients_q12": [
+          7324
+        ]
+      },
+      {
+        "left_code": 1004928,
+        "right_code": 1048576,
+        "center_code": 1026752,
+        "coefficients_q12": [
+          7170
+        ]
+      },
+      {
+        "left_code": 1048576,
+        "right_code": 1085440,
+        "center_code": 1067008,
+        "coefficients_q12": [
+          7033
+        ]
+      },
+      {
+        "left_code": 1085440,
+        "right_code": 1131264,
+        "center_code": 1108352,
+        "coefficients_q12": [
+          6901
+        ]
+      },
+      {
+        "left_code": 1131264,
+        "right_code": 1178624,
+        "center_code": 1154944,
+        "coefficients_q12": [
+          6760
+        ]
+      },
+      {
+        "left_code": 1178624,
+        "right_code": 1220352,
+        "center_code": 1199488,
+        "coefficients_q12": [
+          6633
+        ]
+      },
+      {
+        "left_code": 1220352,
+        "right_code": 1271040,
+        "center_code": 1245696,
+        "coefficients_q12": [
+          6509
+        ]
+      },
+      {
+        "left_code": 1271040,
+        "right_code": 1333248,
+        "center_code": 1302144,
+        "coefficients_q12": [
+          6367
+        ]
+      },
+      {
+        "left_code": 1333248,
+        "right_code": 1403648,
+        "center_code": 1368448,
+        "coefficients_q12": [
+          6211
+        ]
+      },
+      {
+        "left_code": 1403648,
+        "right_code": 1479168,
+        "center_code": 1441408,
+        "coefficients_q12": [
+          6052
+        ]
+      },
+      {
+        "left_code": 1479168,
+        "right_code": 1550592,
+        "center_code": 1514880,
+        "coefficients_q12": [
+          5903
+        ]
+      },
+      {
+        "left_code": 1550592,
+        "right_code": 1633536,
+        "center_code": 1592064,
+        "coefficients_q12": [
+          5758
+        ]
+      },
+      {
+        "left_code": 1633536,
+        "right_code": 1700864,
+        "center_code": 1667200,
+        "coefficients_q12": [
+          5627
+        ]
+      },
+      {
+        "left_code": 1700864,
+        "right_code": 1775872,
+        "center_code": 1738368,
+        "coefficients_q12": [
+          5510
+        ]
+      },
+      {
+        "left_code": 1775872,
+        "right_code": 1841408,
+        "center_code": 1808640,
+        "coefficients_q12": [
+          5402
+        ]
+      },
+      {
+        "left_code": 1841408,
+        "right_code": 1925888,
+        "center_code": 1883648,
+        "coefficients_q12": [
+          5294
+        ]
+      },
+      {
+        "left_code": 1925888,
+        "right_code": 2009856,
+        "center_code": 1967872,
+        "coefficients_q12": [
+          5179
+        ]
+      },
+      {
+        "left_code": 2009856,
+        "right_code": 2097152,
+        "center_code": 2053504,
+        "coefficients_q12": [
+          5070
+        ]
+      },
+      {
+        "left_code": 2097152,
+        "right_code": 2170880,
+        "center_code": 2134016,
+        "coefficients_q12": [
+          4973
+        ]
+      },
+      {
+        "left_code": 2170880,
+        "right_code": 2262528,
+        "center_code": 2216704,
+        "coefficients_q12": [
+          4880
+        ]
+      },
+      {
+        "left_code": 2262528,
+        "right_code": 2357248,
+        "center_code": 2309888,
+        "coefficients_q12": [
+          4780
+        ]
+      },
+      {
+        "left_code": 2357248,
+        "right_code": 2440704,
+        "center_code": 2398976,
+        "coefficients_q12": [
+          4691
+        ]
+      },
+      {
+        "left_code": 2440704,
+        "right_code": 2542080,
+        "center_code": 2491392,
+        "coefficients_q12": [
+          4603
+        ]
+      },
+      {
+        "left_code": 2542080,
+        "right_code": 2666496,
+        "center_code": 2604288,
+        "coefficients_q12": [
+          4502
+        ]
+      },
+      {
+        "left_code": 2666496,
+        "right_code": 2807296,
+        "center_code": 2736896,
+        "coefficients_q12": [
+          4392
+        ]
+      },
+      {
+        "left_code": 2807296,
+        "right_code": 2958336,
+        "center_code": 2911929,
+        "coefficients_q12": [
+          4258
+        ]
+      },
+      {
+        "left_code": 2958336,
+        "right_code": 3101184,
+        "center_code": 3024618,
+        "coefficients_q12": [
+          4178
+        ]
+      },
+      {
+        "left_code": 3101184,
+        "right_code": 3267072,
+        "center_code": 3184128,
+        "coefficients_q12": [
+          4072
+        ]
+      },
+      {
+        "left_code": 3267072,
+        "right_code": 3401728,
+        "center_code": 3329944,
+        "coefficients_q12": [
+          3982
+        ]
+      },
+      {
+        "left_code": 3401728,
+        "right_code": 3551744,
+        "center_code": 3486291,
+        "coefficients_q12": [
+          3891
+        ]
+      },
+      {
+        "left_code": 3551744,
+        "right_code": 3682816,
+        "center_code": 3616214,
+        "coefficients_q12": [
+          3820
+        ]
+      },
+      {
+        "left_code": 3682816,
+        "right_code": 3851776,
+        "center_code": 3752277,
+        "coefficients_q12": [
+          3751
+        ]
+      },
+      {
+        "left_code": 3851776,
+        "right_code": 4019712,
+        "center_code": 3909198,
+        "coefficients_q12": [
+          3675
+        ]
+      },
+      {
+        "left_code": 4019712,
+        "right_code": 4194304,
+        "center_code": 4127136,
+        "coefficients_q12": [
+          3576
+        ]
+      },
+      {
+        "left_code": 4194304,
+        "right_code": 4341760,
+        "center_code": 4260684,
+        "coefficients_q12": [
+          3520
+        ]
+      },
+      {
+        "left_code": 4341760,
+        "right_code": 4525056,
+        "center_code": 4429660,
+        "coefficients_q12": [
+          3452
+        ]
+      },
+      {
+        "left_code": 4525056,
+        "right_code": 4714496,
+        "center_code": 4604270,
+        "coefficients_q12": [
+          3386
+        ]
+      },
+      {
+        "left_code": 4714496,
+        "right_code": 4881408,
+        "center_code": 4785840,
+        "coefficients_q12": [
+          3321
+        ]
+      },
+      {
+        "left_code": 4881408,
+        "right_code": 5084160,
+        "center_code": 4993617,
+        "coefficients_q12": [
+          3251
+        ]
+      },
+      {
+        "left_code": 5084160,
+        "right_code": 5332992,
+        "center_code": 5195040,
+        "coefficients_q12": [
+          3188
+        ]
+      },
+      {
+        "left_code": 5332992,
+        "right_code": 5614592,
+        "center_code": 5478167,
+        "coefficients_q12": [
+          3104
+        ]
+      },
+      {
+        "left_code": 5614592,
+        "right_code": 5916672,
+        "center_code": 5747756,
+        "coefficients_q12": [
+          3031
+        ]
+      },
+      {
+        "left_code": 5916672,
+        "right_code": 6202368,
+        "center_code": 6052077,
+        "coefficients_q12": [
+          2953
+        ]
+      },
+      {
+        "left_code": 6202368,
+        "right_code": 6534144,
+        "center_code": 6426660,
+        "coefficients_q12": [
+          2866
+        ]
+      },
+      {
+        "left_code": 6534144,
+        "right_code": 6803456,
+        "center_code": 6668800,
+        "coefficients_q12": [
+          2813
+        ]
+      },
+      {
+        "left_code": 6803456,
+        "right_code": 7103488,
+        "center_code": 6953472,
+        "coefficients_q12": [
+          2755
+        ]
+      },
+      {
+        "left_code": 7103488,
+        "right_code": 7365632,
+        "center_code": 7234560,
+        "coefficients_q12": [
+          2701
+        ]
+      },
+      {
+        "left_code": 7365632,
+        "right_code": 7703552,
+        "center_code": 7534592,
+        "coefficients_q12": [
+          2647
+        ]
+      },
+      {
+        "left_code": 7703552,
+        "right_code": 8039424,
+        "center_code": 7871488,
+        "coefficients_q12": [
+          2590
+        ]
+      },
+      {
+        "left_code": 8039424,
+        "right_code": 8388608,
+        "center_code": 8214016,
+        "coefficients_q12": [
+          2535
+        ]
+      },
+      {
+        "left_code": 8388608,
+        "right_code": 8683520,
+        "center_code": 8536064,
+        "coefficients_q12": [
+          2487
+        ]
+      },
+      {
+        "left_code": 8683520,
+        "right_code": 9050112,
+        "center_code": 8866816,
+        "coefficients_q12": [
+          2440
+        ]
+      },
+      {
+        "left_code": 9050112,
+        "right_code": 9428992,
+        "center_code": 9239552,
+        "coefficients_q12": [
+          2390
+        ]
+      },
+      {
+        "left_code": 9428992,
+        "right_code": 9762816,
+        "center_code": 9595904,
+        "coefficients_q12": [
+          2345
+        ]
+      },
+      {
+        "left_code": 9762816,
+        "right_code": 10168320,
+        "center_code": 9965568,
+        "coefficients_q12": [
+          2301
+        ]
+      },
+      {
+        "left_code": 10168320,
+        "right_code": 10665984,
+        "center_code": 10490181,
+        "coefficients_q12": [
+          2243
+        ]
+      },
+      {
+        "left_code": 10665984,
+        "right_code": 11229184,
+        "center_code": 11020103,
+        "coefficients_q12": [
+          2189
+        ]
+      },
+      {
+        "left_code": 11229184,
+        "right_code": 11833344,
+        "center_code": 11536212,
+        "coefficients_q12": [
+          2139
+        ]
+      },
+      {
+        "left_code": 11833344,
+        "right_code": 12404736,
+        "center_code": 12227140,
+        "coefficients_q12": [
+          2078
+        ]
+      },
+      {
+        "left_code": 12404736,
+        "right_code": 13068288,
+        "center_code": 12766743,
+        "coefficients_q12": [
+          2033
+        ]
+      },
+      {
+        "left_code": 13068288,
+        "right_code": 13606912,
+        "center_code": 13329676,
+        "coefficients_q12": [
+          1990
+        ]
+      },
+      {
+        "left_code": 13606912,
+        "right_code": 14206976,
+        "center_code": 13895709,
+        "coefficients_q12": [
+          1949
+        ]
+      },
+      {
+        "left_code": 14206976,
+        "right_code": 14731264,
+        "center_code": 14490970,
+        "coefficients_q12": [
+          1909
+        ]
+      },
+      {
+        "left_code": 14731264,
+        "right_code": 15407104,
+        "center_code": 15037699,
+        "coefficients_q12": [
+          1874
+        ]
+      },
+      {
+        "left_code": 15407104,
+        "right_code": 16078848,
+        "center_code": 15754006,
+        "coefficients_q12": [
+          1830
+        ]
+      },
+      {
+        "left_code": 16078848,
+        "right_code": 16777216,
+        "center_code": 16458254,
+        "coefficients_q12": [
+          1791
+        ]
+      },
+      {
+        "left_code": 16777216,
+        "right_code": 17367040,
+        "center_code": 17056201,
+        "coefficients_q12": [
+          1759
+        ]
+      },
+      {
+        "left_code": 17367040,
+        "right_code": 18100224,
+        "center_code": 17793265,
+        "coefficients_q12": [
+          1722
+        ]
+      },
+      {
+        "left_code": 18100224,
+        "right_code": 18857984,
+        "center_code": 18505261,
+        "coefficients_q12": [
+          1689
+        ]
+      },
+      {
+        "left_code": 18857984,
+        "right_code": 19525632,
+        "center_code": 19179418,
+        "coefficients_q12": [
+          1659
+        ]
+      },
+      {
+        "left_code": 19525632,
+        "right_code": 20336640,
+        "center_code": 19919652,
+        "coefficients_q12": [
+          1628
+        ]
+      },
+      {
+        "left_code": 20336640,
+        "right_code": 21331968,
+        "center_code": 20849400,
+        "coefficients_q12": [
+          1591
+        ]
+      },
+      {
+        "left_code": 21331968,
+        "right_code": 22458368,
+        "center_code": 21925064,
+        "coefficients_q12": [
+          1552
+        ]
+      },
+      {
+        "left_code": 22458368,
+        "right_code": 23666688,
+        "center_code": 22982653,
+        "coefficients_q12": [
+          1515
+        ]
+      },
+      {
+        "left_code": 23666688,
+        "right_code": 24809472,
+        "center_code": 24248187,
+        "coefficients_q12": [
+          1475
+        ]
+      },
+      {
+        "left_code": 24809472,
+        "right_code": 26136576,
+        "center_code": 25542482,
+        "coefficients_q12": [
+          1438
+        ]
+      },
+      {
+        "left_code": 26136576,
+        "right_code": 27213824,
+        "center_code": 26660626,
+        "coefficients_q12": [
+          1407
+        ]
+      },
+      {
+        "left_code": 27213824,
+        "right_code": 28413952,
+        "center_code": 27756091,
+        "coefficients_q12": [
+          1379
+        ]
+      },
+      {
+        "left_code": 28413952,
+        "right_code": 29462528,
+        "center_code": 29054082,
+        "coefficients_q12": [
+          1348
+        ]
+      },
+      {
+        "left_code": 29462528,
+        "right_code": 30814208,
+        "center_code": 30219590,
+        "coefficients_q12": [
+          1322
+        ]
+      },
+      {
+        "left_code": 30814208,
+        "right_code": 32157696,
+        "center_code": 31357647,
+        "coefficients_q12": [
+          1297
+        ]
+      },
+      {
+        "left_code": 32157696,
+        "right_code": 33554432,
+        "center_code": 32800305,
+        "coefficients_q12": [
+          1269
+        ]
+      },
+      {
+        "left_code": 33554432,
+        "right_code": 34734080,
+        "center_code": 34086613,
+        "coefficients_q12": [
+          1244
+        ]
+      },
+      {
+        "left_code": 34734080,
+        "right_code": 36200448,
+        "center_code": 35405005,
+        "coefficients_q12": [
+          1221
+        ]
+      },
+      {
+        "left_code": 36200448,
+        "right_code": 37715968,
+        "center_code": 36984570,
+        "coefficients_q12": [
+          1195
+        ]
+      },
+      {
+        "left_code": 37715968,
+        "right_code": 39051264,
+        "center_code": 38410201,
+        "coefficients_q12": [
+          1172
+        ]
+      },
+      {
+        "left_code": 39051264,
+        "right_code": 40673280,
+        "center_code": 39934060,
+        "coefficients_q12": [
+          1150
+        ]
+      },
+      {
+        "left_code": 40673280,
+        "right_code": 42663936,
+        "center_code": 41729153,
+        "coefficients_q12": [
+          1125
+        ]
+      },
+      {
+        "left_code": 42663936,
+        "right_code": 44916736,
+        "center_code": 43650830,
+        "coefficients_q12": [
+          1100
+        ]
+      },
+      {
+        "left_code": 44916736,
+        "right_code": 47333376,
+        "center_code": 46114773,
+        "coefficients_q12": [
+          1070
+        ]
+      },
+      {
+        "left_code": 47333376,
+        "right_code": 49618944,
+        "center_code": 48541692,
+        "coefficients_q12": [
+          1043
+        ]
+      },
+      {
+        "left_code": 49618944,
+        "right_code": 52273152,
+        "center_code": 50919542,
+        "coefficients_q12": [
+          1018
+        ]
+      },
+      {
+        "left_code": 52273152,
+        "right_code": 54427648,
+        "center_code": 53277709,
+        "coefficients_q12": [
+          995
+        ]
+      },
+      {
+        "left_code": 54427648,
+        "right_code": 56827904,
+        "center_code": 55593739,
+        "coefficients_q12": [
+          974
+        ]
+      },
+      {
+        "left_code": 56827904,
+        "right_code": 58925056,
+        "center_code": 57967342,
+        "coefficients_q12": [
+          954
+        ]
+      },
+      {
+        "left_code": 58925056,
+        "right_code": 61628416,
+        "center_code": 60193118,
+        "coefficients_q12": [
+          936
+        ]
+      },
+      {
+        "left_code": 61628416,
+        "right_code": 64315392,
+        "center_code": 62871472,
+        "coefficients_q12": [
+          916
+        ]
+      },
+      {
+        "left_code": 64315392,
+        "right_code": 67108864,
+        "center_code": 65690680,
+        "coefficients_q12": [
+          896
+        ]
+      },
+      {
+        "left_code": 67108864,
+        "right_code": 69468160,
+        "center_code": 68189019,
+        "coefficients_q12": [
+          880
+        ]
+      },
+      {
+        "left_code": 69468160,
+        "right_code": 72400896,
+        "center_code": 70517518,
+        "coefficients_q12": [
+          865
+        ]
+      },
+      {
+        "left_code": 72400896,
+        "right_code": 75431936,
+        "center_code": 74048351,
+        "coefficients_q12": [
+          844
+        ]
+      },
+      {
+        "left_code": 75431936,
+        "right_code": 78102528,
+        "center_code": 76589556,
+        "coefficients_q12": [
+          830
+        ]
+      },
+      {
+        "left_code": 78102528,
+        "right_code": 81346560,
+        "center_code": 79923106,
+        "coefficients_q12": [
+          813
+        ]
+      },
+      {
+        "left_code": 81346560,
+        "right_code": 85327872,
+        "center_code": 83109976,
+        "coefficients_q12": [
+          797
+        ]
+      },
+      {
+        "left_code": 85327872,
+        "right_code": 89833472,
+        "center_code": 87622806,
+        "coefficients_q12": [
+          776
+        ]
+      },
+      {
+        "left_code": 89833472,
+        "right_code": 94666752,
+        "center_code": 92445502,
+        "coefficients_q12": [
+          756
+        ]
+      },
+      {
+        "left_code": 94666752,
+        "right_code": 99237888,
+        "center_code": 96923374,
+        "coefficients_q12": [
+          738
+        ]
+      },
+      {
+        "left_code": 99237888,
+        "right_code": 104546304,
+        "center_code": 101711570,
+        "coefficients_q12": [
+          720
+        ]
+      },
+      {
+        "left_code": 104546304,
+        "right_code": 108855296,
+        "center_code": 106580037,
+        "coefficients_q12": [
+          704
+        ]
+      },
+      {
+        "left_code": 108855296,
+        "right_code": 113655808,
+        "center_code": 110832991,
+        "coefficients_q12": [
+          690
+        ]
+      },
+      {
+        "left_code": 113655808,
+        "right_code": 117850112,
+        "center_code": 116286700,
+        "coefficients_q12": [
+          674
+        ]
+      },
+      {
+        "left_code": 117850112,
+        "right_code": 123256832,
+        "center_code": 120273498,
+        "coefficients_q12": [
+          662
+        ]
+      },
+      {
+        "left_code": 123256832,
+        "right_code": 128630784,
+        "center_code": 125450585,
+        "coefficients_q12": [
+          649
+        ]
+      },
+      {
+        "left_code": 128630784,
+        "right_code": 134217728,
+        "center_code": 132067438,
+        "coefficients_q12": [
+          632
+        ]
+      },
+      {
+        "left_code": 134217728,
+        "right_code": 138936320,
+        "center_code": 136116677,
+        "coefficients_q12": [
+          623
+        ]
+      },
+      {
+        "left_code": 138936320,
+        "right_code": 144801792,
+        "center_code": 142034705,
+        "coefficients_q12": [
+          610
+        ]
+      },
+      {
+        "left_code": 144801792,
+        "right_code": 150863872,
+        "center_code": 147130399,
+        "coefficients_q12": [
+          599
+        ]
+      },
+      {
+        "left_code": 150863872,
+        "right_code": 156205056,
+        "center_code": 153115263,
+        "coefficients_q12": [
+          587
+        ]
+      },
+      {
+        "left_code": 156205056,
+        "right_code": 162693120,
+        "center_code": 159375029,
+        "coefficients_q12": [
+          576
+        ]
+      },
+      {
+        "left_code": 162693120,
+        "right_code": 170655744,
+        "center_code": 166745052,
+        "coefficients_q12": [
+          563
+        ]
+      },
+      {
+        "left_code": 170655744,
+        "right_code": 179666944,
+        "center_code": 174613397,
+        "coefficients_q12": [
+          550
+        ]
+      },
+      {
+        "left_code": 179666944,
+        "right_code": 189333504,
+        "center_code": 183651087,
+        "coefficients_q12": [
+          536
+        ]
+      },
+      {
+        "left_code": 189333504,
+        "right_code": 198475776,
+        "center_code": 193707098,
+        "coefficients_q12": [
+          522
+        ]
+      },
+      {
+        "left_code": 198475776,
+        "right_code": 209092608,
+        "center_code": 205538380,
+        "coefficients_q12": [
+          507
+        ]
+      },
+      {
+        "left_code": 209092608,
+        "right_code": 217710592,
+        "center_code": 214402511,
+        "coefficients_q12": [
+          496
+        ]
+      },
+      {
+        "left_code": 217710592,
+        "right_code": 227311616,
+        "center_code": 220994085,
+        "coefficients_q12": [
+          489
+        ]
+      },
+      {
+        "left_code": 227311616,
+        "right_code": 235700224,
+        "center_code": 232003243,
+        "coefficients_q12": [
+          477
+        ]
+      },
+      {
+        "left_code": 235700224,
+        "right_code": 246513664,
+        "center_code": 240936668,
+        "coefficients_q12": [
+          468
+        ]
+      },
+      {
+        "left_code": 246513664,
+        "right_code": 257261568,
+        "center_code": 253354406,
+        "coefficients_q12": [
+          456
+        ]
+      },
+      {
+        "left_code": 257261568,
+        "right_code": 268435456,
+        "center_code": 263623129,
+        "coefficients_q12": [
+          447
+        ]
+      },
+      {
+        "left_code": 268435456,
+        "right_code": 277872640,
+        "center_code": 274308300,
+        "coefficients_q12": [
+          439
+        ]
+      },
+      {
+        "left_code": 277872640,
+        "right_code": 289603584,
+        "center_code": 283633051,
+        "coefficients_q12": [
+          431
+        ]
+      },
+      {
+        "left_code": 289603584,
+        "right_code": 301727744,
+        "center_code": 295468845,
+        "coefficients_q12": [
+          423
+        ]
+      },
+      {
+        "left_code": 301727744,
+        "right_code": 312410112,
+        "center_code": 305497785,
+        "coefficients_q12": [
+          416
+        ]
+      },
+      {
+        "left_code": 312410112,
+        "right_code": 325386240,
+        "center_code": 318312529,
+        "coefficients_q12": [
+          407
+        ]
+      },
+      {
+        "left_code": 325386240,
+        "right_code": 341311488,
+        "center_code": 334356938,
+        "coefficients_q12": [
+          397
+        ]
+      },
+      {
+        "left_code": 341311488,
+        "right_code": 359333888,
+        "center_code": 352274297,
+        "coefficients_q12": [
+          387
+        ]
+      },
+      {
+        "left_code": 359333888,
+        "right_code": 378667008,
+        "center_code": 370087825,
+        "coefficients_q12": [
+          378
+        ]
+      },
+      {
+        "left_code": 378667008,
+        "right_code": 396951552,
+        "center_code": 389173082,
+        "coefficients_q12": [
+          368
+        ]
+      },
+      {
+        "left_code": 396951552,
+        "right_code": 418185216,
+        "center_code": 409834617,
+        "coefficients_q12": [
+          359
+        ]
+      },
+      {
+        "left_code": 418185216,
+        "right_code": 435421184,
+        "center_code": 426803200,
+        "coefficients_q12": [
+          352
+        ]
+      },
+      {
+        "left_code": 435421184,
+        "right_code": 454623232,
+        "center_code": 446294367,
+        "coefficients_q12": [
+          344
+        ]
+      },
+      {
+        "left_code": 454623232,
+        "right_code": 471400448,
+        "center_code": 464003871,
+        "coefficients_q12": [
+          337
+        ]
+      },
+      {
+        "left_code": 471400448,
+        "right_code": 493027328,
+        "center_code": 482213888,
+        "coefficients_q12": [
+          331
+        ]
+      },
+      {
+        "left_code": 493027328,
+        "right_code": 514523136,
+        "center_code": 504984537,
+        "coefficients_q12": [
+          323
+        ]
+      },
+      {
+        "left_code": 514523136,
+        "right_code": 536870912,
+        "center_code": 526930132,
+        "coefficients_q12": [
+          317
+        ]
+      },
+      {
+        "left_code": 536870912,
+        "right_code": 555745280,
+        "center_code": 546567631,
+        "coefficients_q12": [
+          311
+        ]
+      },
+      {
+        "left_code": 555745280,
+        "right_code": 579207168,
+        "center_code": 568937778,
+        "coefficients_q12": [
+          305
+        ]
+      },
+      {
+        "left_code": 579207168,
+        "right_code": 603455488,
+        "center_code": 589598182,
+        "coefficients_q12": [
+          299
+        ]
+      },
+      {
+        "left_code": 603455488,
+        "right_code": 624820224,
+        "center_code": 616855062,
+        "coefficients_q12": [
+          293
+        ]
+      },
+      {
+        "left_code": 624820224,
+        "right_code": 650772480,
+        "center_code": 639576962,
+        "coefficients_q12": [
+          287
+        ]
+      },
+      {
+        "left_code": 650772480,
+        "right_code": 682622976,
+        "center_code": 666202773,
+        "coefficients_q12": [
+          281
+        ]
+      },
+      {
+        "left_code": 682622976,
+        "right_code": 718667776,
+        "center_code": 692910734,
+        "coefficients_q12": [
+          276
+        ]
+      },
+      {
+        "left_code": 718667776,
+        "right_code": 757334016,
+        "center_code": 732086866,
+        "coefficients_q12": [
+          269
+        ]
+      },
+      {
+        "left_code": 757334016,
+        "right_code": 793903104,
+        "center_code": 776413242,
+        "coefficients_q12": [
+          261
+        ]
+      },
+      {
+        "left_code": 793903104,
+        "right_code": 836370432,
+        "center_code": 813392723,
+        "coefficients_q12": [
+          255
+        ]
+      },
+      {
+        "left_code": 836370432,
+        "right_code": 870842368,
+        "center_code": 854293487,
+        "coefficients_q12": [
+          249
+        ]
+      },
+      {
+        "left_code": 870842368,
+        "right_code": 909246464,
+        "center_code": 890854751,
+        "coefficients_q12": [
+          243
+        ]
+      },
+      {
+        "left_code": 909246464,
+        "right_code": 942800896,
+        "center_code": 927674994,
+        "coefficients_q12": [
+          239
+        ]
+      },
+      {
+        "left_code": 942800896,
+        "right_code": 986054656,
+        "center_code": 965680166,
+        "coefficients_q12": [
+          234
+        ]
+      },
+      {
+        "left_code": 986054656,
+        "right_code": 1029046272,
+        "center_code": 1016739836,
+        "coefficients_q12": [
+          228
+        ]
+      },
+      {
+        "left_code": 1029046272,
+        "right_code": 1073741824,
+        "center_code": 1051980362,
+        "coefficients_q12": [
+          224
+        ]
+      },
+      {
+        "left_code": 1073741824,
+        "right_code": 1111490560,
+        "center_code": 1098266463,
+        "coefficients_q12": [
+          219
+        ]
+      },
+      {
+        "left_code": 1111490560,
+        "right_code": 1158414336,
+        "center_code": 1137226591,
+        "coefficients_q12": [
+          215
+        ]
+      },
+      {
+        "left_code": 1158414336,
+        "right_code": 1206910976,
+        "center_code": 1180624949,
+        "coefficients_q12": [
+          211
+        ]
+      },
+      {
+        "left_code": 1206910976,
+        "right_code": 1249640448,
+        "center_code": 1228275712,
+        "coefficients_q12": [
+          207
+        ]
+      },
+      {
+        "left_code": 1249640448,
+        "right_code": 1301544960,
+        "center_code": 1275592704,
+        "coefficients_q12": [
+          203
+        ]
+      },
+      {
+        "left_code": 1301544960,
+        "right_code": 1365245952,
+        "center_code": 1333395456,
+        "coefficients_q12": [
+          199
+        ]
+      },
+      {
+        "left_code": 1365245952,
+        "right_code": 1437335552,
+        "center_code": 1401290752,
+        "coefficients_q12": [
+          194
+        ]
+      },
+      {
+        "left_code": 1437335552,
+        "right_code": 1514668032,
+        "center_code": 1476001792,
+        "coefficients_q12": [
+          189
+        ]
+      },
+      {
+        "left_code": 1514668032,
+        "right_code": 1587806208,
+        "center_code": 1559572815,
+        "coefficients_q12": [
+          184
+        ]
+      },
+      {
+        "left_code": 1587806208,
+        "right_code": 1672740864,
+        "center_code": 1644097476,
+        "coefficients_q12": [
+          179
+        ]
+      },
+      {
+        "left_code": 1672740864,
+        "right_code": 1741684736,
+        "center_code": 1693758143,
+        "coefficients_q12": [
+          177
+        ]
+      },
+      {
+        "left_code": 1741684736,
+        "right_code": 1818492928,
+        "center_code": 1780088832,
+        "coefficients_q12": [
+          172
+        ]
+      },
+      {
+        "left_code": 1818492928,
+        "right_code": 1885601792,
+        "center_code": 1852047360,
+        "coefficients_q12": [
+          169
+        ]
+      },
+      {
+        "left_code": 1885601792,
+        "right_code": 1972109312,
+        "center_code": 1928855552,
+        "coefficients_q12": [
+          165
+        ]
+      },
+      {
+        "left_code": 1972109312,
+        "right_code": 2058092544,
+        "center_code": 2015100928,
+        "coefficients_q12": [
+          162
+        ]
+      },
+      {
+        "left_code": 2058092544,
+        "right_code": 2147483648,
+        "center_code": 2102788096,
+        "coefficients_q12": [
+          158
+        ]
+      },
+      {
+        "left_code": 2147483648,
+        "right_code": 2222981120,
+        "center_code": 2185232384,
+        "coefficients_q12": [
+          155
+        ]
+      },
+      {
+        "left_code": 2222981120,
+        "right_code": 2316828672,
+        "center_code": 2269904896,
+        "coefficients_q12": [
+          152
+        ]
+      },
+      {
+        "left_code": 2316828672,
+        "right_code": 2413821952,
+        "center_code": 2365325312,
+        "coefficients_q12": [
+          149
+        ]
+      },
+      {
+        "left_code": 2413821952,
+        "right_code": 2499280896,
+        "center_code": 2456551424,
+        "coefficients_q12": [
+          147
+        ]
+      },
+      {
+        "left_code": 2499280896,
+        "right_code": 2603089920,
+        "center_code": 2551185408,
+        "coefficients_q12": [
+          144
+        ]
+      },
+      {
+        "left_code": 2603089920,
+        "right_code": 2730491904,
+        "center_code": 2666790912,
+        "coefficients_q12": [
+          141
+        ]
+      },
+      {
+        "left_code": 2730491904,
+        "right_code": 2874671104,
+        "center_code": 2802581504,
+        "coefficients_q12": [
+          137
+        ]
+      },
+      {
+        "left_code": 2874671104,
+        "right_code": 3029336064,
+        "center_code": 2952003584,
+        "coefficients_q12": [
+          134
+        ]
+      },
+      {
+        "left_code": 3029336064,
+        "right_code": 3175612416,
+        "center_code": 3102474240,
+        "coefficients_q12": [
+          130
+        ]
+      },
+      {
+        "left_code": 3175612416,
+        "right_code": 3345481728,
+        "center_code": 3260547072,
+        "coefficients_q12": [
+          127
+        ]
+      },
+      {
+        "left_code": 3345481728,
+        "right_code": 3483369472,
+        "center_code": 3414425600,
+        "coefficients_q12": [
+          124
+        ]
+      },
+      {
+        "left_code": 3483369472,
+        "right_code": 3636985856,
+        "center_code": 3560177664,
+        "coefficients_q12": [
+          122
+        ]
+      },
+      {
+        "left_code": 3636985856,
+        "right_code": 3771203584,
+        "center_code": 3704094720,
+        "coefficients_q12": [
+          119
+        ]
+      },
+      {
+        "left_code": 3771203584,
+        "right_code": 3944218624,
+        "center_code": 3857711104,
+        "coefficients_q12": [
+          117
+        ]
+      },
+      {
+        "left_code": 3944218624,
+        "right_code": 4116185088,
+        "center_code": 4030201856,
+        "coefficients_q12": [
+          114
+        ]
+      },
+      {
+        "left_code": 4116185088,
+        "right_code": 4294967296,
+        "center_code": 4205576192,
+        "coefficients_q12": [
+          112
+        ]
+      },
+      {
+        "left_code": 4294967296,
+        "right_code": 4445962240,
+        "center_code": 4370464768,
+        "coefficients_q12": [
+          110
+        ]
+      },
+      {
+        "left_code": 4445962240,
+        "right_code": 4633657344,
+        "center_code": 4539809792,
+        "coefficients_q12": [
+          108
+        ]
+      },
+      {
+        "left_code": 4633657344,
+        "right_code": 4827643904,
+        "center_code": 4730650624,
+        "coefficients_q12": [
+          106
+        ]
+      },
+      {
+        "left_code": 4827643904,
+        "right_code": 4998561792,
+        "center_code": 4913102848,
+        "coefficients_q12": [
+          104
+        ]
+      },
+      {
+        "left_code": 4998561792,
+        "right_code": 5206179840,
+        "center_code": 5102370816,
+        "coefficients_q12": [
+          102
+        ]
+      },
+      {
+        "left_code": 5206179840,
+        "right_code": 5460983808,
+        "center_code": 5333581824,
+        "coefficients_q12": [
+          99
+        ]
+      },
+      {
+        "left_code": 5460983808,
+        "right_code": 5749342208,
+        "center_code": 5605163008,
+        "coefficients_q12": [
+          97
+        ]
+      },
+      {
+        "left_code": 5749342208,
+        "right_code": 6058672128,
+        "center_code": 5904007168,
+        "coefficients_q12": [
+          95
+        ]
+      },
+      {
+        "left_code": 6058672128,
+        "right_code": 6351224832,
+        "center_code": 6204948480,
+        "coefficients_q12": [
+          92
+        ]
+      },
+      {
+        "left_code": 6351224832,
+        "right_code": 6690963456,
+        "center_code": 6521094144,
+        "coefficients_q12": [
+          90
+        ]
+      },
+      {
+        "left_code": 6690963456,
+        "right_code": 6966738944,
+        "center_code": 6828851200,
+        "coefficients_q12": [
+          88
+        ]
+      },
+      {
+        "left_code": 6966738944,
+        "right_code": 7273971712,
+        "center_code": 7120355328,
+        "coefficients_q12": [
+          86
+        ]
+      },
+      {
+        "left_code": 7273971712,
+        "right_code": 7542407168,
+        "center_code": 7408189440,
+        "coefficients_q12": [
+          84
+        ]
+      },
+      {
+        "left_code": 7542407168,
+        "right_code": 7888437248,
+        "center_code": 7715422208,
+        "coefficients_q12": [
+          83
+        ]
+      },
+      {
+        "left_code": 7888437248,
+        "right_code": 8232370176,
+        "center_code": 8060403712,
+        "coefficients_q12": [
+          81
+        ]
+      },
+      {
+        "left_code": 8232370176,
+        "right_code": 8589934592,
+        "center_code": 8411152384,
+        "coefficients_q12": [
+          79
+        ]
+      },
+      {
+        "left_code": 8589934592,
+        "right_code": 8891924480,
+        "center_code": 8740929536,
+        "coefficients_q12": [
+          78
+        ]
+      },
+      {
+        "left_code": 8891924480,
+        "right_code": 9267314688,
+        "center_code": 9079619584,
+        "coefficients_q12": [
+          76
+        ]
+      },
+      {
+        "left_code": 9267314688,
+        "right_code": 9655287808,
+        "center_code": 9461301248,
+        "coefficients_q12": [
+          75
+        ]
+      },
+      {
+        "left_code": 9655287808,
+        "right_code": 9997123584,
+        "center_code": 9826205696,
+        "coefficients_q12": [
+          73
+        ]
+      },
+      {
+        "left_code": 9997123584,
+        "right_code": 10412359680,
+        "center_code": 10204741632,
+        "coefficients_q12": [
+          72
+        ]
+      },
+      {
+        "left_code": 10412359680,
+        "right_code": 10921967616,
+        "center_code": 10667163648,
+        "coefficients_q12": [
+          70
+        ]
+      },
+      {
+        "left_code": 10921967616,
+        "right_code": 11498684416,
+        "center_code": 11210326016,
+        "coefficients_q12": [
+          69
+        ]
+      },
+      {
+        "left_code": 11498684416,
+        "right_code": 12117344256,
+        "center_code": 11808014336,
+        "coefficients_q12": [
+          67
+        ]
+      },
+      {
+        "left_code": 12117344256,
+        "right_code": 12702449664,
+        "center_code": 12409896960,
+        "coefficients_q12": [
+          65
+        ]
+      },
+      {
+        "left_code": 12702449664,
+        "right_code": 13381926912,
+        "center_code": 13042188288,
+        "coefficients_q12": [
+          64
+        ]
+      },
+      {
+        "left_code": 13381926912,
+        "right_code": 13933477888,
+        "center_code": 13657702400,
+        "coefficients_q12": [
+          62
+        ]
+      },
+      {
+        "left_code": 13933477888,
+        "right_code": 14547943424,
+        "center_code": 14240710656,
+        "coefficients_q12": [
+          61
+        ]
+      },
+      {
+        "left_code": 14547943424,
+        "right_code": 15084814336,
+        "center_code": 14816378880,
+        "coefficients_q12": [
+          60
+        ]
+      },
+      {
+        "left_code": 15084814336,
+        "right_code": 15776874496,
+        "center_code": 15430844416,
+        "coefficients_q12": [
+          58
+        ]
+      },
+      {
+        "left_code": 15776874496,
+        "right_code": 16464740352,
+        "center_code": 16120807424,
+        "coefficients_q12": [
+          57
+        ]
+      },
+      {
+        "left_code": 16464740352,
+        "right_code": 17179869184,
+        "center_code": 16822304768,
+        "coefficients_q12": [
+          56
+        ]
+      },
+      {
+        "left_code": 17179869184,
+        "right_code": 17783848960,
+        "center_code": 17481859072,
+        "coefficients_q12": [
+          55
+        ]
+      },
+      {
+        "left_code": 17783848960,
+        "right_code": 18534629376,
+        "center_code": 18159239168,
+        "coefficients_q12": [
+          54
+        ]
+      },
+      {
+        "left_code": 18534629376,
+        "right_code": 19310575616,
+        "center_code": 18922602496,
+        "coefficients_q12": [
+          53
+        ]
+      },
+      {
+        "left_code": 19310575616,
+        "right_code": 19994247168,
+        "center_code": 19652411392,
+        "coefficients_q12": [
+          52
+        ]
+      },
+      {
+        "left_code": 19994247168,
+        "right_code": 20824719360,
+        "center_code": 20409483264,
+        "coefficients_q12": [
+          51
+        ]
+      },
+      {
+        "left_code": 20824719360,
+        "right_code": 21843935232,
+        "center_code": 21334327296,
+        "coefficients_q12": [
+          50
+        ]
+      },
+      {
+        "left_code": 21843935232,
+        "right_code": 22997368832,
+        "center_code": 22420652032,
+        "coefficients_q12": [
+          49
+        ]
+      },
+      {
+        "left_code": 22997368832,
+        "right_code": 24234688512,
+        "center_code": 23616028672,
+        "coefficients_q12": [
+          47
+        ]
+      },
+      {
+        "left_code": 24234688512,
+        "right_code": 25404899328,
+        "center_code": 24819793920,
+        "coefficients_q12": [
+          46
+        ]
+      },
+      {
+        "left_code": 25404899328,
+        "right_code": 26763853824,
+        "center_code": 26387760655,
+        "coefficients_q12": [
+          45
+        ]
+      },
+      {
+        "left_code": 26763853824,
+        "right_code": 27866955776,
+        "center_code": 27046132379,
+        "coefficients_q12": [
+          44
+        ]
+      },
+      {
+        "left_code": 27866955776,
+        "right_code": 29095886848,
+        "center_code": 28481421312,
+        "coefficients_q12": [
+          43
+        ]
+      },
+      {
+        "left_code": 29095886848,
+        "right_code": 30169628672,
+        "center_code": 29632757760,
+        "coefficients_q12": [
+          42
+        ]
+      },
+      {
+        "left_code": 30169628672,
+        "right_code": 31553748992,
+        "center_code": 30875418907,
+        "coefficients_q12": [
+          41
+        ]
+      },
+      {
+        "left_code": 31553748992,
+        "right_code": 32929480704,
+        "center_code": 31959875087,
+        "coefficients_q12": [
+          41
+        ]
+      },
+      {
+        "left_code": 32929480704,
+        "right_code": 34359738368,
+        "center_code": 34011932527,
+        "coefficients_q12": [
+          39
+        ]
+      },
+      {
+        "left_code": 34359738368,
+        "right_code": 35567697920,
+        "center_code": 34960953879,
+        "coefficients_q12": [
+          39
+        ]
+      },
+      {
+        "left_code": 35567697920,
+        "right_code": 37069258752,
+        "center_code": 36414105919,
+        "coefficients_q12": [
+          38
+        ]
+      },
+      {
+        "left_code": 37069258752,
+        "right_code": 38621151232,
+        "center_code": 37884756324,
+        "coefficients_q12": [
+          37
+        ]
+      },
+      {
+        "left_code": 38621151232,
+        "right_code": 39988494336,
+        "center_code": 39228774722,
+        "coefficients_q12": [
+          37
+        ]
+      },
+      {
+        "left_code": 39988494336,
+        "right_code": 41649438720,
+        "center_code": 40417567566,
+        "coefficients_q12": [
+          36
+        ]
+      },
+      {
+        "left_code": 41649438720,
+        "right_code": 43687870464,
+        "center_code": 42668654592,
+        "coefficients_q12": [
+          35
+        ]
+      },
+      {
+        "left_code": 43687870464,
+        "right_code": 45994737664,
+        "center_code": 44841304064,
+        "coefficients_q12": [
+          34
+        ]
+      },
+      {
+        "left_code": 45994737664,
+        "right_code": 48469377024,
+        "center_code": 47232057344,
+        "coefficients_q12": [
+          33
+        ]
+      },
+      {
+        "left_code": 48469377024,
+        "right_code": 50809798656,
+        "center_code": 49639587840,
+        "coefficients_q12": [
+          33
+        ]
+      },
+      {
+        "left_code": 50809798656,
+        "right_code": 51539607585,
+        "center_code": 51174703120,
+        "coefficients_q12": [
+          32
+        ]
+      }
+    ],
+    "rsqrt_test_avg_ulp": 10.177359335763114,
+    "rsqrt_test_max_ulp": 235.81640625,
+    "layernorm_test_avg_ulp": 3.677750496031746,
+    "layernorm_test_max_ulp": 8529.0,
+    "private_gamma_cost": {
+      "rounds": 11,
+      "online_bits": 166344,
+      "preproc_bits": 4003680
+    },
+    "public_gamma_cost": {
+      "rounds": 11,
+      "online_bits": 127368,
+      "preproc_bits": 2856206
+    }
+  }
+}

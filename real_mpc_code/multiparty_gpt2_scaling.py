@@ -1,0 +1,400 @@
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+from real_mpc_code.paper_registry import PAPER_SECURE_RUNTIME_ENV
+
+
+PROMPT_64_IDS = (
+    818, 257, 14702, 4917, 11, 5519, 5071, 326, 257, 1402, 19365, 2746, 714, 13446, 3303, 8861,
+    981, 23934, 6782, 1973, 3294, 9597, 13, 383, 1080, 21001, 5713, 14174, 37139, 11, 3084, 12,
+    3106, 1729, 29127, 5499, 11, 290, 7773, 16524, 662, 36948, 523, 326, 1111, 11824, 290, 32278,
+    3520, 8472, 13, 26685, 788, 8630, 262, 1336, 11523, 319, 12653, 36454, 290, 1043, 326, 262,
+)
+
+
+def _csv_ints(value: str) -> list[int]:
+    values = [int(item.strip()) for item in str(value).split(",") if item.strip()]
+    if not values:
+        raise argparse.ArgumentTypeError("expected at least one integer")
+    if any(item < 2 for item in values):
+        raise argparse.ArgumentTypeError("world sizes must be at least two")
+    return values
+
+
+def _repeat_prompt_ids(tokens: int) -> list[int]:
+    repeats = (int(tokens) + len(PROMPT_64_IDS) - 1) // len(PROMPT_64_IDS)
+    return list((PROMPT_64_IDS * repeats)[: int(tokens)])
+
+
+def _write_prompt_file(path: Path, seq_len: int) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"bench": _repeat_prompt_ids(int(seq_len))}) + "\n", encoding="utf-8")
+
+
+def _mean_s(summary: dict[str, Any], field: str) -> float:
+    repeated = summary.get("repeated_queries", {})
+    if field in repeated and isinstance(repeated[field], dict):
+        return float(repeated[field]["mean_s"])
+    totals = summary.get("totals", {})
+    return float(totals[field])
+
+
+def _read_rank_summary(path: Path) -> dict[str, Any]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload, dict) and "results" in payload:
+        return payload["results"][0]
+    return payload
+
+
+def _point_from_rank0(summary: dict[str, Any], *, world_size: int, rank_paths: list[Path], elapsed_s: float) -> dict[str, Any]:
+    totals = summary.get("totals", {})
+    offline = summary.get("offline", {})
+    online = summary.get("online", {})
+    return {
+        "world_size": int(world_size),
+        "e2e_time_s": float(totals["e2e_time_s"]),
+        "query_wall_time_s": float(totals.get("mean_query_wall_time_s", _mean_s(summary, "query_wall_time_s"))),
+        "artifact_matched_time_s": float(totals.get("artifact_matched_time_s", totals["e2e_time_s"])),
+        "offline_time_s": float(offline["slower_rank_elapsed_s"]),
+        "online_time_s": float(online["online_total_time_s"]["mean_s"]),
+        "communication_gb_per_party": float(totals["communication_bytes_per_party"]) / 1e9,
+        "communication_rounds": int(totals["communication_rounds"]),
+        "rank_jsons": [str(path) for path in rank_paths],
+        "command_elapsed_s": float(elapsed_s),
+    }
+
+
+def _format_float(value: float) -> str:
+    if abs(value) >= 100:
+        return f"{value:.1f}"
+    if abs(value) >= 10:
+        return f"{value:.2f}"
+    return f"{value:.3f}"
+
+
+def _nice_ymax(value: float) -> float:
+    if value <= 0:
+        return 1.0
+    raw = value * 1.15
+    exponent = math.floor(math.log10(raw))
+    base = 10 ** exponent
+    for step in (1.0, 2.0, 5.0, 10.0):
+        candidate = step * base
+        if candidate >= raw:
+            return candidate
+    return 10.0 * base
+
+
+def _write_csv(path: Path, points: list[dict[str, Any]]) -> None:
+    lines = ["world_size,e2e_time_s,query_wall_time_s,artifact_matched_time_s,communication_gb_per_party,communication_rounds"]
+    for point in points:
+        lines.append(
+            ",".join(
+                [
+                    str(point["world_size"]),
+                    f"{float(point['e2e_time_s']):.6f}",
+                    f"{float(point['query_wall_time_s']):.6f}",
+                    f"{float(point['artifact_matched_time_s']):.6f}",
+                    f"{float(point['communication_gb_per_party']):.6f}",
+                    str(point["communication_rounds"]),
+                ]
+            )
+        )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def _write_tikz(path: Path, points: list[dict[str, Any]], *, metric: str) -> None:
+    if not points:
+        return
+    width = 7.0
+    height = 4.0
+    xs = [int(point["world_size"]) for point in points]
+    ys = [float(point[metric]) for point in points]
+    x_min = min(xs)
+    x_max = max(xs)
+    y_max = _nice_ymax(max(ys))
+
+    def sx(x: int) -> float:
+        if x_max == x_min:
+            return width / 2.0
+        return (float(x) - float(x_min)) / (float(x_max) - float(x_min)) * width
+
+    def sy(y: float) -> float:
+        return float(y) / y_max * height
+
+    coords = " -- ".join(f"({sx(x):.3f},{sy(y):.3f})" for x, y in zip(xs, ys))
+    tikz_lines = [
+        "% Generated by real_mpc_code.multiparty_gpt2_scaling.",
+        "\\begin{tikzpicture}[x=1cm,y=1cm]",
+        "\\footnotesize",
+        "\\draw[black!65,->] (0,0) -- (7.35,0) node[below right] {parties};",
+        "\\draw[black!65,->] (0,0) -- (0,4.25) node[above left] {time (s)};",
+        "\\draw[blue!70!black,thick] " + coords + ";",
+    ]
+    for x, y in zip(xs, ys):
+        tikz_lines.append(f"\\fill[blue!70!black] ({sx(x):.3f},{sy(y):.3f}) circle (1.7pt);")
+        tikz_lines.append(f"\\node[above] at ({sx(x):.3f},{sy(y):.3f}) {{{_format_float(y)}}};")
+        tikz_lines.append(f"\\draw[black!45] ({sx(x):.3f},0) -- ({sx(x):.3f},-0.06) node[below] {{{x}}};")
+    for tick in (0.0, y_max / 2.0, y_max):
+        tikz_lines.append(f"\\draw[black!45] (-0.06,{sy(tick):.3f}) -- (0,{sy(tick):.3f}) node[left] {{{_format_float(tick)}}};")
+    tikz_lines.extend(
+        [
+            "\\end{tikzpicture}",
+            "",
+        ]
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(tikz_lines), encoding="utf-8")
+
+
+def _rank_command(
+    *,
+    args: argparse.Namespace,
+    world_size: int,
+    rank: int,
+    port: int,
+    prompt_path: Path,
+    output_json: Path,
+    base_preproc_lock_file: Path,
+    resource_prefill_lock_file: Path,
+) -> list[str]:
+    base_memory_scale = min(1.0, 4.0 / float(max(1, int(world_size))))
+    memory_scale = base_memory_scale * base_memory_scale if int(world_size) >= 16 else base_memory_scale
+    max_group_batch_size = max(1, int(math.ceil(float(args.max_group_batch_size) * memory_scale)))
+    max_dense_lut_batch_size = max(1, int(math.ceil(float(args.max_dense_lut_batch_size) * memory_scale)))
+    max_sign_batch_size = max(1, int(math.ceil(float(args.max_sign_batch_size) * memory_scale)))
+    small_ltz_batch_target_entries = max(
+        1 << 22,
+        int(math.ceil(float(args.small_ltz_batch_target_entries) * memory_scale)),
+    )
+    return [
+        sys.executable,
+        "-m",
+        "real_mpc_code.benchmark_gpt2_e2e_subsetprods",
+        "--benchmark-mode",
+        "current_e2e_next_token",
+        "--seq-len",
+        str(int(args.seq_len)),
+        "--prompt",
+        "bench",
+        "--prompts-path",
+        str(prompt_path),
+        "--max-input-tokens",
+        str(int(args.seq_len)),
+        "--world-size",
+        str(int(world_size)),
+        "--rank",
+        str(int(rank)),
+        "--rendezvous",
+        f"tcp://127.0.0.1:{int(port)}",
+        "--distributed-backend",
+        str(args.distributed_backend),
+        "--device",
+        str(args.device),
+        "--dealer-device",
+        str(args.dealer_device),
+        "--frac-bits",
+        str(int(args.frac_bits)),
+        "--total-bits",
+        str(int(args.total_bits)),
+        "--truncation-mode",
+        str(args.truncation_mode),
+        "--model-weight-visibility",
+        "private",
+        "--private-linear-mode",
+        "secret_shared",
+        "--private-linear-owner-rank",
+        "0",
+        "--online-preproc-mode",
+        str(args.online_preproc_mode),
+        "--max-group-batch-size",
+        str(max_group_batch_size),
+        "--max-dense-lut-batch-size",
+        str(max_dense_lut_batch_size),
+        "--max-sign-batch-size",
+        str(max_sign_batch_size),
+        "--small-ltz-batch-target-entries",
+        str(small_ltz_batch_target_entries),
+        "--output-positions",
+        "1",
+        "--reveal-mode",
+        str(args.reveal_mode),
+        "--warmup-runs",
+        str(int(args.warmup_runs)),
+        "--benchmark-runs",
+        str(int(args.benchmark_runs)),
+        "--fresh-query-runs",
+        str(int(args.fresh_query_runs)),
+        "--setup-warmup-queries",
+        str(int(args.setup_warmup_queries)),
+        "--unsafe-reuse-resource-payloads-across-queries",
+        "--generated-output-device",
+        str(args.generated_output_device),
+        "--prefix",
+        f"gpt2_mp_ws{int(world_size)}",
+        "--base-preproc-payload-device",
+        "cpu",
+        "--base-preproc-resident-device",
+        "cpu",
+        "--base-preproc-lock-file",
+        str(base_preproc_lock_file),
+        "--resource-prefill-lock-file",
+        str(resource_prefill_lock_file),
+        "--skip-reference-verification",
+        "--output-json",
+        str(output_json),
+    ]
+
+
+def _run_world_size(args: argparse.Namespace, world_size: int, *, prompt_path: Path, output_dir: Path, index: int) -> dict[str, Any]:
+    ws_dir = output_dir / f"world_size_{int(world_size)}"
+    ws_dir.mkdir(parents=True, exist_ok=True)
+    port = int(args.base_port) + int(index)
+    rank_paths = [ws_dir / f"rank{rank}.json" for rank in range(int(world_size))]
+    log_paths = [ws_dir / f"rank{rank}.log" for rank in range(int(world_size))]
+    env = os.environ.copy()
+    env.update(PAPER_SECURE_RUNTIME_ENV)
+    env.setdefault("ACTFUNCTION_SMALL_LTZ_DEALER_TARGET_BYTES", str(1 << 26))
+    env["ACTFUNCTION_ALLOW_SHARED_GPU"] = "1"
+    env["CUDA_VISIBLE_DEVICES"] = str(args.cuda_visible_devices)
+    env["GLOO_SOCKET_IFNAME"] = "lo"
+    env["NCCL_SOCKET_IFNAME"] = "lo"
+    env["PYTHONUNBUFFERED"] = "1"
+    if int(world_size) >= 16:
+        env.setdefault("ACTFUNCTION_CUDA_RING_MATMUL_MAX_COL_CHUNK", "256")
+        env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "max_split_size_mb:64")
+
+    processes: list[subprocess.Popen[bytes]] = []
+    log_files = []
+    started = time.perf_counter()
+    try:
+        for path in [*rank_paths, *log_paths]:
+            path.unlink(missing_ok=True)
+        print(f"[multiparty] starting world_size={int(world_size)} output_dir={ws_dir}", flush=True)
+        for rank in range(int(world_size)):
+            cmd = _rank_command(
+                args=args,
+                world_size=int(world_size),
+                rank=rank,
+                port=port,
+                prompt_path=prompt_path,
+                output_json=rank_paths[rank],
+                base_preproc_lock_file=ws_dir / "base_preproc.lock",
+                resource_prefill_lock_file=ws_dir / "resource_prefill.lock",
+            )
+            log_file = log_paths[rank].open("wb")
+            log_files.append(log_file)
+            processes.append(subprocess.Popen(cmd, stdout=log_file, stderr=subprocess.STDOUT, env=env))
+
+        deadline = time.monotonic() + float(args.timeout_s)
+        while True:
+            returncodes = [proc.poll() for proc in processes]
+            if all(code is not None for code in returncodes):
+                break
+            if time.monotonic() > deadline:
+                for proc in processes:
+                    if proc.poll() is None:
+                        proc.kill()
+                raise TimeoutError(f"world_size={world_size} timed out after {args.timeout_s}s")
+            time.sleep(1.0)
+
+        failed = [(rank, code) for rank, code in enumerate(returncodes) if code != 0]
+        if failed:
+            raise RuntimeError(f"world_size={world_size} failed ranks: {failed}; logs are under {ws_dir}")
+
+        elapsed = time.perf_counter() - started
+        rank0_summary = _read_rank_summary(rank_paths[0])
+        print(f"[multiparty] completed world_size={int(world_size)} elapsed_s={elapsed:.3f}", flush=True)
+        return _point_from_rank0(rank0_summary, world_size=int(world_size), rank_paths=rank_paths, elapsed_s=elapsed)
+    finally:
+        for proc in processes:
+            if proc.poll() is None:
+                proc.kill()
+        for log_file in log_files:
+            log_file.close()
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Run same-host multi-party GPT-2 scaling points.")
+    parser.add_argument("--seq-len", type=int, default=64)
+    parser.add_argument("--world-sizes", type=_csv_ints, default=_csv_ints("4,8,16"))
+    parser.add_argument("--truncation-mode", choices=("probabilistic", "exact", "local"), default="probabilistic")
+    parser.add_argument("--allow-local-truncation", action="store_true")
+    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--dealer-device", default="cuda")
+    parser.add_argument("--generated-output-device", default="cpu")
+    parser.add_argument("--distributed-backend", default="gloo")
+    parser.add_argument("--cuda-visible-devices", default="0")
+    parser.add_argument("--frac-bits", type=int, default=12)
+    parser.add_argument("--total-bits", type=int, default=52)
+    parser.add_argument("--online-preproc-mode", choices=("resident", "layer_stream", "softmax_stream"), default="layer_stream")
+    parser.add_argument("--max-group-batch-size", type=int, default=8)
+    parser.add_argument("--small-ltz-batch-target-entries", type=int, default=100_663_296)
+    parser.add_argument("--max-dense-lut-batch-size", type=int, default=24)
+    parser.add_argument("--max-sign-batch-size", type=int, default=24)
+    parser.add_argument("--warmup-runs", type=int, default=0)
+    parser.add_argument("--benchmark-runs", type=int, default=1)
+    parser.add_argument("--fresh-query-runs", type=int, default=1)
+    parser.add_argument("--setup-warmup-queries", type=int, default=0)
+    parser.add_argument("--reveal-mode", choices=("timed", "untimed", "none"), default="untimed")
+    parser.add_argument("--base-port", type=int, default=29640)
+    parser.add_argument("--timeout-s", type=int, default=21600)
+    parser.add_argument("--output-dir", type=Path, default=Path("research_exploration/preproc_benchmarks/multiparty_gpt2_scaling"))
+    parser.add_argument("--summary-json", type=Path, default=None)
+    parser.add_argument("--csv", type=Path, default=None)
+    parser.add_argument("--plot-tikz", type=Path, default=None)
+    parser.add_argument("--plot-metric", choices=("e2e_time_s", "query_wall_time_s", "artifact_matched_time_s"), default="e2e_time_s")
+    return parser
+
+
+def run(args: argparse.Namespace) -> dict[str, Any]:
+    world_sizes = [int(item) for item in args.world_sizes]
+    if str(args.truncation_mode) == "local" and any(world_size > 2 for world_size in world_sizes) and not bool(args.allow_local_truncation):
+        raise SystemExit("local truncation is a per-share approximate truncation and is not enabled for n-party scaling")
+    output_dir = args.output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
+    prompt_path = output_dir / f"prompt_seq{int(args.seq_len)}.json"
+    _write_prompt_file(prompt_path, int(args.seq_len))
+    points = [
+        _run_world_size(args, world_size, prompt_path=prompt_path, output_dir=output_dir, index=index)
+        for index, world_size in enumerate(world_sizes)
+    ]
+    summary = {
+        "benchmark": "tau_gpt2_multiparty_scaling",
+        "seq_len": int(args.seq_len),
+        "world_sizes": world_sizes,
+        "truncation_mode": str(args.truncation_mode),
+        "distributed_backend": str(args.distributed_backend),
+        "device": str(args.device),
+        "plot_metric": str(args.plot_metric),
+        "points": points,
+    }
+    summary_path = args.summary_json or (output_dir / "summary.json")
+    csv_path = args.csv or (output_dir / "points.csv")
+    tikz_path = args.plot_tikz or (output_dir / "multiparty_scaling.tikz")
+    summary_path.parent.mkdir(parents=True, exist_ok=True)
+    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    _write_csv(csv_path, points)
+    _write_tikz(tikz_path, points, metric=str(args.plot_metric))
+    print(f"wrote_summary={summary_path}")
+    print(f"wrote_csv={csv_path}")
+    print(f"wrote_tikz={tikz_path}")
+    return summary
+
+
+def main() -> None:
+    run(build_parser().parse_args())
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,2003 @@
+{
+  "cases": [
+    {
+      "case_id": "tau_bert-base_encoder_secret_shared_local",
+      "preset": "bert-base",
+      "seq_len": 128,
+      "truncation_mode": "local",
+      "linear_mode": "secret_shared",
+      "ring_bits": 60,
+      "model_total": {
+        "rounds": 636,
+        "online_bits": 3358344192,
+        "preproc_storage_bits": 35688364032,
+        "preproc_comm_bits": 7025977344
+      },
+      "independent_total": {
+        "rounds": 636,
+        "online_bits": 3358344192,
+        "preproc_storage_bits": 35688364032,
+        "preproc_comm_bits": 7025977344
+      },
+      "static_right_raw": {
+        "shape_totals": {
+          "static_right_specs": 72,
+          "left_numel": 10616832,
+          "right_numel": 84934656,
+          "out_numel": 10616832
+        },
+        "expected": {
+          "rounds": 1,
+          "online_bits": 637009920,
+          "preproc_storage_bits": 11466178560,
+          "preproc_comm_bits": 5096079360
+        },
+        "actual": {
+          "rounds": 1,
+          "online_bits": 637009920,
+          "preproc_storage_bits": 11466178560,
+          "preproc_comm_bits": 5096079360
+        },
+        "match": true
+      },
+      "component_matches": [
+        {
+          "component": "Query projection",
+          "match": true,
+          "model": {
+            "component": "Query projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 82575360,
+              "preproc_comm_bits": 35389440
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 990904320,
+              "preproc_comm_bits": 424673280
+            }
+          },
+          "independent": {
+            "component": "Query projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 82575360,
+              "preproc_comm_bits": 35389440
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 990904320,
+              "preproc_comm_bits": 424673280
+            }
+          }
+        },
+        {
+          "component": "Key projection",
+          "match": true,
+          "model": {
+            "component": "Key projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 82575360,
+              "preproc_comm_bits": 35389440
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 990904320,
+              "preproc_comm_bits": 424673280
+            }
+          },
+          "independent": {
+            "component": "Key projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 82575360,
+              "preproc_comm_bits": 35389440
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 990904320,
+              "preproc_comm_bits": 424673280
+            }
+          }
+        },
+        {
+          "component": "Value projection",
+          "match": true,
+          "model": {
+            "component": "Value projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 82575360,
+              "preproc_comm_bits": 35389440
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 990904320,
+              "preproc_comm_bits": 424673280
+            }
+          },
+          "independent": {
+            "component": "Value projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 82575360,
+              "preproc_comm_bits": 35389440
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 990904320,
+              "preproc_comm_bits": 424673280
+            }
+          }
+        },
+        {
+          "component": "Attention scores",
+          "match": true,
+          "model": {
+            "component": "Attention scores",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 11796480,
+              "preproc_storage_bits": 23592960,
+              "preproc_comm_bits": 0
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 141557760,
+              "preproc_storage_bits": 283115520,
+              "preproc_comm_bits": 0
+            }
+          },
+          "independent": {
+            "component": "Attention scores",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 11796480,
+              "preproc_storage_bits": 23592960,
+              "preproc_comm_bits": 0
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 141557760,
+              "preproc_storage_bits": 283115520,
+              "preproc_comm_bits": 0
+            }
+          }
+        },
+        {
+          "component": "Softmax square",
+          "match": true,
+          "model": {
+            "component": "Softmax square",
+            "count": 12,
+            "per_call": {
+              "rounds": 19,
+              "online_bits": 103444992,
+              "preproc_storage_bits": 1009268736,
+              "preproc_comm_bits": 72658944
+            },
+            "total": {
+              "rounds": 228,
+              "online_bits": 1241339904,
+              "preproc_storage_bits": 12111224832,
+              "preproc_comm_bits": 871907328
+            }
+          },
+          "independent": {
+            "component": "Softmax square",
+            "count": 12,
+            "per_call": {
+              "rounds": 19,
+              "online_bits": 103444992,
+              "preproc_storage_bits": 1009268736,
+              "preproc_comm_bits": 72658944
+            },
+            "total": {
+              "rounds": 228,
+              "online_bits": 1241339904,
+              "preproc_storage_bits": 12111224832,
+              "preproc_comm_bits": 871907328
+            }
+          }
+        },
+        {
+          "component": "Attention @ V",
+          "match": true,
+          "model": {
+            "component": "Attention @ V",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 17694720,
+              "preproc_storage_bits": 23592960,
+              "preproc_comm_bits": 0
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 212336640,
+              "preproc_storage_bits": 283115520,
+              "preproc_comm_bits": 0
+            }
+          },
+          "independent": {
+            "component": "Attention @ V",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 17694720,
+              "preproc_storage_bits": 23592960,
+              "preproc_comm_bits": 0
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 212336640,
+              "preproc_storage_bits": 283115520,
+              "preproc_comm_bits": 0
+            }
+          }
+        },
+        {
+          "component": "Attention output projection",
+          "match": true,
+          "model": {
+            "component": "Attention output projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 82575360,
+              "preproc_comm_bits": 35389440
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 990904320,
+              "preproc_comm_bits": 424673280
+            }
+          },
+          "independent": {
+            "component": "Attention output projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 82575360,
+              "preproc_comm_bits": 35389440
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 990904320,
+              "preproc_comm_bits": 424673280
+            }
+          }
+        },
+        {
+          "component": "LayerNorm (after attention)",
+          "match": true,
+          "model": {
+            "component": "LayerNorm (after attention)",
+            "count": 12,
+            "per_call": {
+              "rounds": 11,
+              "online_bits": 12121216,
+              "preproc_storage_bits": 25293056,
+              "preproc_comm_bits": 435968
+            },
+            "total": {
+              "rounds": 132,
+              "online_bits": 145454592,
+              "preproc_storage_bits": 303516672,
+              "preproc_comm_bits": 5231616
+            }
+          },
+          "independent": {
+            "component": "LayerNorm (after attention)",
+            "count": 12,
+            "per_call": {
+              "rounds": 11,
+              "online_bits": 12121216,
+              "preproc_storage_bits": 25293056,
+              "preproc_comm_bits": 435968
+            },
+            "total": {
+              "rounds": 132,
+              "online_bits": 145454592,
+              "preproc_storage_bits": 303516672,
+              "preproc_comm_bits": 5231616
+            }
+          }
+        },
+        {
+          "component": "FFN up projection",
+          "match": true,
+          "model": {
+            "component": "FFN up projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 312606720,
+              "preproc_comm_bits": 141557760
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 3751280640,
+              "preproc_comm_bits": 1698693120
+            }
+          },
+          "independent": {
+            "component": "FFN up projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 5898240,
+              "preproc_storage_bits": 312606720,
+              "preproc_comm_bits": 141557760
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 70778880,
+              "preproc_storage_bits": 3751280640,
+              "preproc_comm_bits": 1698693120
+            }
+          }
+        },
+        {
+          "component": "GeLU",
+          "match": true,
+          "model": {
+            "component": "GeLU",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 69599232,
+              "preproc_storage_bits": 911474688,
+              "preproc_comm_bits": 87293952
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 835190784,
+              "preproc_storage_bits": 10937696256,
+              "preproc_comm_bits": 1047527424
+            }
+          },
+          "independent": {
+            "component": "GeLU",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 69599232,
+              "preproc_storage_bits": 911474688,
+              "preproc_comm_bits": 87293952
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 835190784,
+              "preproc_storage_bits": 10937696256,
+              "preproc_comm_bits": 1047527424
+            }
+          }
+        },
+        {
+          "component": "FFN down projection",
+          "match": true,
+          "model": {
+            "component": "FFN down projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 23592960,
+              "preproc_storage_bits": 312606720,
+              "preproc_comm_bits": 141557760
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 283115520,
+              "preproc_storage_bits": 3751280640,
+              "preproc_comm_bits": 1698693120
+            }
+          },
+          "independent": {
+            "component": "FFN down projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 23592960,
+              "preproc_storage_bits": 312606720,
+              "preproc_comm_bits": 141557760
+            },
+            "total": {
+              "rounds": 12,
+              "online_bits": 283115520,
+              "preproc_storage_bits": 3751280640,
+              "preproc_comm_bits": 1698693120
+            }
+          }
+        },
+        {
+          "component": "LayerNorm (after FFN)",
+          "match": true,
+          "model": {
+            "component": "LayerNorm (after FFN)",
+            "count": 12,
+            "per_call": {
+              "rounds": 11,
+              "online_bits": 12121216,
+              "preproc_storage_bits": 25293056,
+              "preproc_comm_bits": 435968
+            },
+            "total": {
+              "rounds": 132,
+              "online_bits": 145454592,
+              "preproc_storage_bits": 303516672,
+              "preproc_comm_bits": 5231616
+            }
+          },
+          "independent": {
+            "component": "LayerNorm (after FFN)",
+            "count": 12,
+            "per_call": {
+              "rounds": 11,
+              "online_bits": 12121216,
+              "preproc_storage_bits": 25293056,
+              "preproc_comm_bits": 435968
+            },
+            "total": {
+              "rounds": 132,
+              "online_bits": 145454592,
+              "preproc_storage_bits": 303516672,
+              "preproc_comm_bits": 5231616
+            }
+          }
+        }
+      ],
+      "match": true
+    },
+    {
+      "case_id": "tau_bert-base_encoder_secret_shared_exact",
+      "preset": "bert-base",
+      "seq_len": 128,
+      "truncation_mode": "exact",
+      "linear_mode": "secret_shared",
+      "ring_bits": 52,
+      "model_total": {
+        "rounds": 1404,
+        "online_bits": 4553462784,
+        "preproc_storage_bits": 85645129728,
+        "preproc_comm_bits": 11875934208
+      },
+      "independent_total": {
+        "rounds": 1404,
+        "online_bits": 4553462784,
+        "preproc_storage_bits": 85645129728,
+        "preproc_comm_bits": 11875934208
+      },
+      "static_right_raw": {
+        "shape_totals": {
+          "static_right_specs": 72,
+          "left_numel": 10616832,
+          "right_numel": 84934656,
+          "out_numel": 10616832
+        },
+        "expected": {
+          "rounds": 1,
+          "online_bits": 552075264,
+          "preproc_storage_bits": 9937354752,
+          "preproc_comm_bits": 4416602112
+        },
+        "actual": {
+          "rounds": 1,
+          "online_bits": 552075264,
+          "preproc_storage_bits": 9937354752,
+          "preproc_comm_bits": 4416602112
+        },
+        "match": true
+      },
+      "component_matches": [
+        {
+          "component": "Query projection",
+          "match": true,
+          "model": {
+            "component": "Query projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 10813440,
+              "preproc_storage_bits": 220987392,
+              "preproc_comm_bits": 44236800
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 129761280,
+              "preproc_storage_bits": 2651848704,
+              "preproc_comm_bits": 530841600
+            }
+          },
+          "independent": {
+            "component": "Query projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 10813440,
+              "preproc_storage_bits": 220987392,
+              "preproc_comm_bits": 44236800
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 129761280,
+              "preproc_storage_bits": 2651848704,
+              "preproc_comm_bits": 530841600
+            }
+          }
+        },
+        {
+          "component": "Key projection",
+          "match": true,
+          "model": {
+            "component": "Key projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 10813440,
+              "preproc_storage_bits": 220987392,
+              "preproc_comm_bits": 44236800
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 129761280,
+              "preproc_storage_bits": 2651848704,
+              "preproc_comm_bits": 530841600
+            }
+          },
+          "independent": {
+            "component": "Key projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 10813440,
+              "preproc_storage_bits": 220987392,
+              "preproc_comm_bits": 44236800
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 129761280,
+              "preproc_storage_bits": 2651848704,
+              "preproc_comm_bits": 530841600
+            }
+          }
+        },
+        {
+          "component": "Value projection",
+          "match": true,
+          "model": {
+            "component": "Value projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 10813440,
+              "preproc_storage_bits": 220987392,
+              "preproc_comm_bits": 44236800
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 129761280,
+              "preproc_storage_bits": 2651848704,
+              "preproc_comm_bits": 530841600
+            }
+          },
+          "independent": {
+            "component": "Value projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 10813440,
+              "preproc_storage_bits": 220987392,
+              "preproc_comm_bits": 44236800
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 129761280,
+              "preproc_storage_bits": 2651848704,
+              "preproc_comm_bits": 530841600
+            }
+          }
+        },
+        {
+          "component": "Attention scores",
+          "match": true,
+          "model": {
+            "component": "Attention scores",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 22020096,
+              "preproc_storage_bits": 744751104,
+              "preproc_comm_bits": 90046464
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 264241152,
+              "preproc_storage_bits": 8937013248,
+              "preproc_comm_bits": 1080557568
+            }
+          },
+          "independent": {
+            "component": "Attention scores",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 22020096,
+              "preproc_storage_bits": 744751104,
+              "preproc_comm_bits": 90046464
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 264241152,
+              "preproc_storage_bits": 8937013248,
+              "preproc_comm_bits": 1080557568
+            }
+          }
+        },
+        {
+          "component": "Softmax square",
+          "match": true,
+          "model": {
+            "component": "Softmax square",
+            "count": 12,
+            "per_call": {
+              "rounds": 34,
+              "online_bits": 121291776,
+              "preproc_storage_bits": 2462843904,
+              "preproc_comm_bits": 259160064
+            },
+            "total": {
+              "rounds": 408,
+              "online_bits": 1455501312,
+              "preproc_storage_bits": 29554126848,
+              "preproc_comm_bits": 3109920768
+            }
+          },
+          "independent": {
+            "component": "Softmax square",
+            "count": 12,
+            "per_call": {
+              "rounds": 34,
+              "online_bits": 121291776,
+              "preproc_storage_bits": 2462843904,
+              "preproc_comm_bits": 259160064
+            },
+            "total": {
+              "rounds": 408,
+              "online_bits": 1455501312,
+              "preproc_storage_bits": 29554126848,
+              "preproc_comm_bits": 3109920768
+            }
+          }
+        },
+        {
+          "component": "Attention @ V",
+          "match": true,
+          "model": {
+            "component": "Attention @ V",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 21037056,
+              "preproc_storage_bits": 169869312,
+              "preproc_comm_bits": 13565952
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 252444672,
+              "preproc_storage_bits": 2038431744,
+              "preproc_comm_bits": 162791424
+            }
+          },
+          "independent": {
+            "component": "Attention @ V",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 21037056,
+              "preproc_storage_bits": 169869312,
+              "preproc_comm_bits": 13565952
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 252444672,
+              "preproc_storage_bits": 2038431744,
+              "preproc_comm_bits": 162791424
+            }
+          }
+        },
+        {
+          "component": "Attention output projection",
+          "match": true,
+          "model": {
+            "component": "Attention output projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 10813440,
+              "preproc_storage_bits": 220987392,
+              "preproc_comm_bits": 44236800
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 129761280,
+              "preproc_storage_bits": 2651848704,
+              "preproc_comm_bits": 530841600
+            }
+          },
+          "independent": {
+            "component": "Attention output projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 10813440,
+              "preproc_storage_bits": 220987392,
+              "preproc_comm_bits": 44236800
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 129761280,
+              "preproc_storage_bits": 2651848704,
+              "preproc_comm_bits": 530841600
+            }
+          }
+        },
+        {
+          "component": "LayerNorm (after attention)",
+          "match": true,
+          "model": {
+            "component": "LayerNorm (after attention)",
+            "count": 12,
+            "per_call": {
+              "rounds": 22,
+              "online_bits": 16228736,
+              "preproc_storage_bits": 173257472,
+              "preproc_comm_bits": 14108672
+            },
+            "total": {
+              "rounds": 264,
+              "online_bits": 194744832,
+              "preproc_storage_bits": 2079089664,
+              "preproc_comm_bits": 169304064
+            }
+          },
+          "independent": {
+            "component": "LayerNorm (after attention)",
+            "count": 12,
+            "per_call": {
+              "rounds": 22,
+              "online_bits": 16228736,
+              "preproc_storage_bits": 173257472,
+              "preproc_comm_bits": 14108672
+            },
+            "total": {
+              "rounds": 264,
+              "online_bits": 194744832,
+              "preproc_storage_bits": 2079089664,
+              "preproc_comm_bits": 169304064
+            }
+          }
+        },
+        {
+          "component": "FFN up projection",
+          "match": true,
+          "model": {
+            "component": "FFN up projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 27918336,
+              "preproc_storage_bits": 868614144,
+              "preproc_comm_bits": 176947200
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 335020032,
+              "preproc_storage_bits": 10423369728,
+              "preproc_comm_bits": 2123366400
+            }
+          },
+          "independent": {
+            "component": "FFN up projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 27918336,
+              "preproc_storage_bits": 868614144,
+              "preproc_comm_bits": 176947200
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 335020032,
+              "preproc_storage_bits": 10423369728,
+              "preproc_comm_bits": 2123366400
+            }
+          }
+        },
+        {
+          "component": "GeLU",
+          "match": true,
+          "model": {
+            "component": "GeLU",
+            "count": 12,
+            "per_call": {
+              "rounds": 7,
+              "online_bits": 85327872,
+              "preproc_storage_bits": 1240203264,
+              "preproc_comm_bits": 108527616
+            },
+            "total": {
+              "rounds": 84,
+              "online_bits": 1023934464,
+              "preproc_storage_bits": 14882439168,
+              "preproc_comm_bits": 1302331392
+            }
+          },
+          "independent": {
+            "component": "GeLU",
+            "count": 12,
+            "per_call": {
+              "rounds": 7,
+              "online_bits": 85327872,
+              "preproc_storage_bits": 1240203264,
+              "preproc_comm_bits": 108527616
+            },
+            "total": {
+              "rounds": 84,
+              "online_bits": 1023934464,
+              "preproc_storage_bits": 14882439168,
+              "preproc_comm_bits": 1302331392
+            }
+          }
+        },
+        {
+          "component": "FFN down projection",
+          "match": true,
+          "model": {
+            "component": "FFN down projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 26148864,
+              "preproc_storage_bits": 420347904,
+              "preproc_comm_bits": 136249344
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 313786368,
+              "preproc_storage_bits": 5044174848,
+              "preproc_comm_bits": 1634992128
+            }
+          },
+          "independent": {
+            "component": "FFN down projection",
+            "count": 12,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 26148864,
+              "preproc_storage_bits": 420347904,
+              "preproc_comm_bits": 136249344
+            },
+            "total": {
+              "rounds": 48,
+              "online_bits": 313786368,
+              "preproc_storage_bits": 5044174848,
+              "preproc_comm_bits": 1634992128
+            }
+          }
+        },
+        {
+          "component": "LayerNorm (after FFN)",
+          "match": true,
+          "model": {
+            "component": "LayerNorm (after FFN)",
+            "count": 12,
+            "per_call": {
+              "rounds": 22,
+              "online_bits": 16228736,
+              "preproc_storage_bits": 173257472,
+              "preproc_comm_bits": 14108672
+            },
+            "total": {
+              "rounds": 264,
+              "online_bits": 194744832,
+              "preproc_storage_bits": 2079089664,
+              "preproc_comm_bits": 169304064
+            }
+          },
+          "independent": {
+            "component": "LayerNorm (after FFN)",
+            "count": 12,
+            "per_call": {
+              "rounds": 22,
+              "online_bits": 16228736,
+              "preproc_storage_bits": 173257472,
+              "preproc_comm_bits": 14108672
+            },
+            "total": {
+              "rounds": 264,
+              "online_bits": 194744832,
+              "preproc_storage_bits": 2079089664,
+              "preproc_comm_bits": 169304064
+            }
+          }
+        }
+      ],
+      "match": true
+    },
+    {
+      "case_id": "tau_bert-large_encoder_secret_shared_local",
+      "preset": "bert-large",
+      "seq_len": 128,
+      "truncation_mode": "local",
+      "linear_mode": "secret_shared",
+      "ring_bits": 60,
+      "model_total": {
+        "rounds": 1272,
+        "online_bits": 8950388736,
+        "preproc_storage_bits": 104107094016,
+        "preproc_comm_bits": 23258812416
+      },
+      "independent_total": {
+        "rounds": 1272,
+        "online_bits": 8950388736,
+        "preproc_storage_bits": 104107094016,
+        "preproc_comm_bits": 23258812416
+      },
+      "static_right_raw": {
+        "shape_totals": {
+          "static_right_specs": 144,
+          "left_numel": 28311552,
+          "right_numel": 301989888,
+          "out_numel": 28311552
+        },
+        "expected": {
+          "rounds": 1,
+          "online_bits": 1698693120,
+          "preproc_storage_bits": 39636172800,
+          "preproc_comm_bits": 18119393280
+        },
+        "actual": {
+          "rounds": 1,
+          "online_bits": 1698693120,
+          "preproc_storage_bits": 39636172800,
+          "preproc_comm_bits": 18119393280
+        },
+        "match": true
+      },
+      "component_matches": [
+        {
+          "component": "Query projection",
+          "match": true,
+          "model": {
+            "component": "Query projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 141557760,
+              "preproc_comm_bits": 62914560
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 3397386240,
+              "preproc_comm_bits": 1509949440
+            }
+          },
+          "independent": {
+            "component": "Query projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 141557760,
+              "preproc_comm_bits": 62914560
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 3397386240,
+              "preproc_comm_bits": 1509949440
+            }
+          }
+        },
+        {
+          "component": "Key projection",
+          "match": true,
+          "model": {
+            "component": "Key projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 141557760,
+              "preproc_comm_bits": 62914560
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 3397386240,
+              "preproc_comm_bits": 1509949440
+            }
+          },
+          "independent": {
+            "component": "Key projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 141557760,
+              "preproc_comm_bits": 62914560
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 3397386240,
+              "preproc_comm_bits": 1509949440
+            }
+          }
+        },
+        {
+          "component": "Value projection",
+          "match": true,
+          "model": {
+            "component": "Value projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 141557760,
+              "preproc_comm_bits": 62914560
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 3397386240,
+              "preproc_comm_bits": 1509949440
+            }
+          },
+          "independent": {
+            "component": "Value projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 141557760,
+              "preproc_comm_bits": 62914560
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 3397386240,
+              "preproc_comm_bits": 1509949440
+            }
+          }
+        },
+        {
+          "component": "Attention scores",
+          "match": true,
+          "model": {
+            "component": "Attention scores",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 15728640,
+              "preproc_storage_bits": 31457280,
+              "preproc_comm_bits": 0
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 377487360,
+              "preproc_storage_bits": 754974720,
+              "preproc_comm_bits": 0
+            }
+          },
+          "independent": {
+            "component": "Attention scores",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 15728640,
+              "preproc_storage_bits": 31457280,
+              "preproc_comm_bits": 0
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 377487360,
+              "preproc_storage_bits": 754974720,
+              "preproc_comm_bits": 0
+            }
+          }
+        },
+        {
+          "component": "Softmax square",
+          "match": true,
+          "model": {
+            "component": "Softmax square",
+            "count": 24,
+            "per_call": {
+              "rounds": 19,
+              "online_bits": 137926656,
+              "preproc_storage_bits": 1345691648,
+              "preproc_comm_bits": 96878592
+            },
+            "total": {
+              "rounds": 456,
+              "online_bits": 3310239744,
+              "preproc_storage_bits": 32296599552,
+              "preproc_comm_bits": 2325086208
+            }
+          },
+          "independent": {
+            "component": "Softmax square",
+            "count": 24,
+            "per_call": {
+              "rounds": 19,
+              "online_bits": 137926656,
+              "preproc_storage_bits": 1345691648,
+              "preproc_comm_bits": 96878592
+            },
+            "total": {
+              "rounds": 456,
+              "online_bits": 3310239744,
+              "preproc_storage_bits": 32296599552,
+              "preproc_comm_bits": 2325086208
+            }
+          }
+        },
+        {
+          "component": "Attention @ V",
+          "match": true,
+          "model": {
+            "component": "Attention @ V",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 23592960,
+              "preproc_storage_bits": 31457280,
+              "preproc_comm_bits": 0
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 566231040,
+              "preproc_storage_bits": 754974720,
+              "preproc_comm_bits": 0
+            }
+          },
+          "independent": {
+            "component": "Attention @ V",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 23592960,
+              "preproc_storage_bits": 31457280,
+              "preproc_comm_bits": 0
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 566231040,
+              "preproc_storage_bits": 754974720,
+              "preproc_comm_bits": 0
+            }
+          }
+        },
+        {
+          "component": "Attention output projection",
+          "match": true,
+          "model": {
+            "component": "Attention output projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 141557760,
+              "preproc_comm_bits": 62914560
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 3397386240,
+              "preproc_comm_bits": 1509949440
+            }
+          },
+          "independent": {
+            "component": "Attention output projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 141557760,
+              "preproc_comm_bits": 62914560
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 3397386240,
+              "preproc_comm_bits": 1509949440
+            }
+          }
+        },
+        {
+          "component": "LayerNorm (after attention)",
+          "match": true,
+          "model": {
+            "component": "LayerNorm (after attention)",
+            "count": 24,
+            "per_call": {
+              "rounds": 11,
+              "online_bits": 16053376,
+              "preproc_storage_bits": 31191296,
+              "preproc_comm_bits": 435968
+            },
+            "total": {
+              "rounds": 264,
+              "online_bits": 385281024,
+              "preproc_storage_bits": 748591104,
+              "preproc_comm_bits": 10463232
+            }
+          },
+          "independent": {
+            "component": "LayerNorm (after attention)",
+            "count": 24,
+            "per_call": {
+              "rounds": 11,
+              "online_bits": 16053376,
+              "preproc_storage_bits": 31191296,
+              "preproc_comm_bits": 435968
+            },
+            "total": {
+              "rounds": 264,
+              "online_bits": 385281024,
+              "preproc_storage_bits": 748591104,
+              "preproc_comm_bits": 10463232
+            }
+          }
+        },
+        {
+          "component": "FFN up projection",
+          "match": true,
+          "model": {
+            "component": "FFN up projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 542638080,
+              "preproc_comm_bits": 251658240
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 13023313920,
+              "preproc_comm_bits": 6039797760
+            }
+          },
+          "independent": {
+            "component": "FFN up projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 7864320,
+              "preproc_storage_bits": 542638080,
+              "preproc_comm_bits": 251658240
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 188743680,
+              "preproc_storage_bits": 13023313920,
+              "preproc_comm_bits": 6039797760
+            }
+          }
+        },
+        {
+          "component": "GeLU",
+          "match": true,
+          "model": {
+            "component": "GeLU",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 92798976,
+              "preproc_storage_bits": 1215299584,
+              "preproc_comm_bits": 116391936
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 2227175424,
+              "preproc_storage_bits": 29167190016,
+              "preproc_comm_bits": 2793406464
+            }
+          },
+          "independent": {
+            "component": "GeLU",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 92798976,
+              "preproc_storage_bits": 1215299584,
+              "preproc_comm_bits": 116391936
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 2227175424,
+              "preproc_storage_bits": 29167190016,
+              "preproc_comm_bits": 2793406464
+            }
+          }
+        },
+        {
+          "component": "FFN down projection",
+          "match": true,
+          "model": {
+            "component": "FFN down projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 31457280,
+              "preproc_storage_bits": 542638080,
+              "preproc_comm_bits": 251658240
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 754974720,
+              "preproc_storage_bits": 13023313920,
+              "preproc_comm_bits": 6039797760
+            }
+          },
+          "independent": {
+            "component": "FFN down projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 1,
+              "online_bits": 31457280,
+              "preproc_storage_bits": 542638080,
+              "preproc_comm_bits": 251658240
+            },
+            "total": {
+              "rounds": 24,
+              "online_bits": 754974720,
+              "preproc_storage_bits": 13023313920,
+              "preproc_comm_bits": 6039797760
+            }
+          }
+        },
+        {
+          "component": "LayerNorm (after FFN)",
+          "match": true,
+          "model": {
+            "component": "LayerNorm (after FFN)",
+            "count": 24,
+            "per_call": {
+              "rounds": 11,
+              "online_bits": 16053376,
+              "preproc_storage_bits": 31191296,
+              "preproc_comm_bits": 435968
+            },
+            "total": {
+              "rounds": 264,
+              "online_bits": 385281024,
+              "preproc_storage_bits": 748591104,
+              "preproc_comm_bits": 10463232
+            }
+          },
+          "independent": {
+            "component": "LayerNorm (after FFN)",
+            "count": 24,
+            "per_call": {
+              "rounds": 11,
+              "online_bits": 16053376,
+              "preproc_storage_bits": 31191296,
+              "preproc_comm_bits": 435968
+            },
+            "total": {
+              "rounds": 264,
+              "online_bits": 385281024,
+              "preproc_storage_bits": 748591104,
+              "preproc_comm_bits": 10463232
+            }
+          }
+        }
+      ],
+      "match": true
+    },
+    {
+      "case_id": "tau_bert-large_encoder_secret_shared_exact",
+      "preset": "bert-large",
+      "seq_len": 128,
+      "truncation_mode": "exact",
+      "linear_mode": "secret_shared",
+      "ring_bits": 52,
+      "model_total": {
+        "rounds": 2808,
+        "online_bits": 12137711616,
+        "preproc_storage_bits": 236102750208,
+        "preproc_comm_bits": 35586342912
+      },
+      "independent_total": {
+        "rounds": 2808,
+        "online_bits": 12137711616,
+        "preproc_storage_bits": 236102750208,
+        "preproc_comm_bits": 35586342912
+      },
+      "static_right_raw": {
+        "shape_totals": {
+          "static_right_specs": 144,
+          "left_numel": 28311552,
+          "right_numel": 301989888,
+          "out_numel": 28311552
+        },
+        "expected": {
+          "rounds": 1,
+          "online_bits": 1472200704,
+          "preproc_storage_bits": 34351349760,
+          "preproc_comm_bits": 15703474176
+        },
+        "actual": {
+          "rounds": 1,
+          "online_bits": 1472200704,
+          "preproc_storage_bits": 34351349760,
+          "preproc_comm_bits": 15703474176
+        },
+        "match": true
+      },
+      "component_matches": [
+        {
+          "component": "Query projection",
+          "match": true,
+          "model": {
+            "component": "Query projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 14417920,
+              "preproc_storage_bits": 321912832,
+              "preproc_comm_bits": 72613888
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 346030080,
+              "preproc_storage_bits": 7725907968,
+              "preproc_comm_bits": 1742733312
+            }
+          },
+          "independent": {
+            "component": "Query projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 14417920,
+              "preproc_storage_bits": 321912832,
+              "preproc_comm_bits": 72613888
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 346030080,
+              "preproc_storage_bits": 7725907968,
+              "preproc_comm_bits": 1742733312
+            }
+          }
+        },
+        {
+          "component": "Key projection",
+          "match": true,
+          "model": {
+            "component": "Key projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 14417920,
+              "preproc_storage_bits": 321912832,
+              "preproc_comm_bits": 72613888
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 346030080,
+              "preproc_storage_bits": 7725907968,
+              "preproc_comm_bits": 1742733312
+            }
+          },
+          "independent": {
+            "component": "Key projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 14417920,
+              "preproc_storage_bits": 321912832,
+              "preproc_comm_bits": 72613888
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 346030080,
+              "preproc_storage_bits": 7725907968,
+              "preproc_comm_bits": 1742733312
+            }
+          }
+        },
+        {
+          "component": "Value projection",
+          "match": true,
+          "model": {
+            "component": "Value projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 14417920,
+              "preproc_storage_bits": 321912832,
+              "preproc_comm_bits": 72613888
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 346030080,
+              "preproc_storage_bits": 7725907968,
+              "preproc_comm_bits": 1742733312
+            }
+          },
+          "independent": {
+            "component": "Value projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 14417920,
+              "preproc_storage_bits": 321912832,
+              "preproc_comm_bits": 72613888
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 346030080,
+              "preproc_storage_bits": 7725907968,
+              "preproc_comm_bits": 1742733312
+            }
+          }
+        },
+        {
+          "component": "Attention scores",
+          "match": true,
+          "model": {
+            "component": "Attention scores",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 29360128,
+              "preproc_storage_bits": 993001472,
+              "preproc_comm_bits": 120061952
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 704643072,
+              "preproc_storage_bits": 23832035328,
+              "preproc_comm_bits": 2881486848
+            }
+          },
+          "independent": {
+            "component": "Attention scores",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 29360128,
+              "preproc_storage_bits": 993001472,
+              "preproc_comm_bits": 120061952
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 704643072,
+              "preproc_storage_bits": 23832035328,
+              "preproc_comm_bits": 2881486848
+            }
+          }
+        },
+        {
+          "component": "Softmax square",
+          "match": true,
+          "model": {
+            "component": "Softmax square",
+            "count": 24,
+            "per_call": {
+              "rounds": 34,
+              "online_bits": 161722368,
+              "preproc_storage_bits": 3283791872,
+              "preproc_comm_bits": 345546752
+            },
+            "total": {
+              "rounds": 816,
+              "online_bits": 3881336832,
+              "preproc_storage_bits": 78811004928,
+              "preproc_comm_bits": 8293122048
+            }
+          },
+          "independent": {
+            "component": "Softmax square",
+            "count": 24,
+            "per_call": {
+              "rounds": 34,
+              "online_bits": 161722368,
+              "preproc_storage_bits": 3283791872,
+              "preproc_comm_bits": 345546752
+            },
+            "total": {
+              "rounds": 816,
+              "online_bits": 3881336832,
+              "preproc_storage_bits": 78811004928,
+              "preproc_comm_bits": 8293122048
+            }
+          }
+        },
+        {
+          "component": "Attention @ V",
+          "match": true,
+          "model": {
+            "component": "Attention @ V",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 28049408,
+              "preproc_storage_bits": 226492416,
+              "preproc_comm_bits": 18087936
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 673185792,
+              "preproc_storage_bits": 5435817984,
+              "preproc_comm_bits": 434110464
+            }
+          },
+          "independent": {
+            "component": "Attention @ V",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 28049408,
+              "preproc_storage_bits": 226492416,
+              "preproc_comm_bits": 18087936
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 673185792,
+              "preproc_storage_bits": 5435817984,
+              "preproc_comm_bits": 434110464
+            }
+          }
+        },
+        {
+          "component": "Attention output projection",
+          "match": true,
+          "model": {
+            "component": "Attention output projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 14417920,
+              "preproc_storage_bits": 321912832,
+              "preproc_comm_bits": 72613888
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 346030080,
+              "preproc_storage_bits": 7725907968,
+              "preproc_comm_bits": 1742733312
+            }
+          },
+          "independent": {
+            "component": "Attention output projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 14417920,
+              "preproc_storage_bits": 321912832,
+              "preproc_comm_bits": 72613888
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 346030080,
+              "preproc_storage_bits": 7725907968,
+              "preproc_comm_bits": 1742733312
+            }
+          }
+        },
+        {
+          "component": "LayerNorm (after attention)",
+          "match": true,
+          "model": {
+            "component": "LayerNorm (after attention)",
+            "count": 24,
+            "per_call": {
+              "rounds": 22,
+              "online_bits": 21537152,
+              "preproc_storage_bits": 228176640,
+              "preproc_comm_bits": 18630656
+            },
+            "total": {
+              "rounds": 528,
+              "online_bits": 516891648,
+              "preproc_storage_bits": 5476239360,
+              "preproc_comm_bits": 447135744
+            }
+          },
+          "independent": {
+            "component": "LayerNorm (after attention)",
+            "count": 24,
+            "per_call": {
+              "rounds": 22,
+              "online_bits": 21537152,
+              "preproc_storage_bits": 228176640,
+              "preproc_comm_bits": 18630656
+            },
+            "total": {
+              "rounds": 528,
+              "online_bits": 516891648,
+              "preproc_storage_bits": 5476239360,
+              "preproc_comm_bits": 447135744
+            }
+          }
+        },
+        {
+          "component": "FFN up projection",
+          "match": true,
+          "model": {
+            "component": "FFN up projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 37224448,
+              "preproc_storage_bits": 1267204096,
+              "preproc_comm_bits": 290455552
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 893386752,
+              "preproc_storage_bits": 30412898304,
+              "preproc_comm_bits": 6970933248
+            }
+          },
+          "independent": {
+            "component": "FFN up projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 37224448,
+              "preproc_storage_bits": 1267204096,
+              "preproc_comm_bits": 290455552
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 893386752,
+              "preproc_storage_bits": 30412898304,
+              "preproc_comm_bits": 6970933248
+            }
+          }
+        },
+        {
+          "component": "GeLU",
+          "match": true,
+          "model": {
+            "component": "GeLU",
+            "count": 24,
+            "per_call": {
+              "rounds": 7,
+              "online_bits": 113770496,
+              "preproc_storage_bits": 1653604352,
+              "preproc_comm_bits": 144703488
+            },
+            "total": {
+              "rounds": 168,
+              "online_bits": 2730491904,
+              "preproc_storage_bits": 39686504448,
+              "preproc_comm_bits": 3472883712
+            }
+          },
+          "independent": {
+            "component": "GeLU",
+            "count": 24,
+            "per_call": {
+              "rounds": 7,
+              "online_bits": 113770496,
+              "preproc_storage_bits": 1653604352,
+              "preproc_comm_bits": 144703488
+            },
+            "total": {
+              "rounds": 168,
+              "online_bits": 2730491904,
+              "preproc_storage_bits": 39686504448,
+              "preproc_comm_bits": 3472883712
+            }
+          }
+        },
+        {
+          "component": "FFN down projection",
+          "match": true,
+          "model": {
+            "component": "FFN down projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 34865152,
+              "preproc_storage_bits": 669515776,
+              "preproc_comm_bits": 236191744
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 836763648,
+              "preproc_storage_bits": 16068378624,
+              "preproc_comm_bits": 5668601856
+            }
+          },
+          "independent": {
+            "component": "FFN down projection",
+            "count": 24,
+            "per_call": {
+              "rounds": 4,
+              "online_bits": 34865152,
+              "preproc_storage_bits": 669515776,
+              "preproc_comm_bits": 236191744
+            },
+            "total": {
+              "rounds": 96,
+              "online_bits": 836763648,
+              "preproc_storage_bits": 16068378624,
+              "preproc_comm_bits": 5668601856
+            }
+          }
+        },
+        {
+          "component": "LayerNorm (after FFN)",
+          "match": true,
+          "model": {
+            "component": "LayerNorm (after FFN)",
+            "count": 24,
+            "per_call": {
+              "rounds": 22,
+              "online_bits": 21537152,
+              "preproc_storage_bits": 228176640,
+              "preproc_comm_bits": 18630656
+            },
+            "total": {
+              "rounds": 528,
+              "online_bits": 516891648,
+              "preproc_storage_bits": 5476239360,
+              "preproc_comm_bits": 447135744
+            }
+          },
+          "independent": {
+            "component": "LayerNorm (after FFN)",
+            "count": 24,
+            "per_call": {
+              "rounds": 22,
+              "online_bits": 21537152,
+              "preproc_storage_bits": 228176640,
+              "preproc_comm_bits": 18630656
+            },
+            "total": {
+              "rounds": 528,
+              "online_bits": 516891648,
+              "preproc_storage_bits": 5476239360,
+              "preproc_comm_bits": 447135744
+            }
+          }
+        }
+      ],
+      "match": true
+    }
+  ],
+  "bert_accounting_validation_cases": [
+    {
+      "case_id": "tau_bert-base_encoder_secret_shared_local",
+      "preset": "bert-base",
+      "truncation_mode": "local",
+      "total_bits": 60,
+      "input_std": 0.25,
+      "dealer_device": "cuda",
+      "generated_output_device": "cuda",
+      "online_preproc_mode": "layer_stream",
+      "private_linear_mode": "secret_shared",
+      "private_linear_owner_rank": 0,
+      "seq_len": 128,
+      "batch_size": 1,
+      "frac_bits": 12,
+      "warmup_runs": 0,
+      "benchmark_runs": 1,
+      "fresh_query_runs": 1,
+      "setup_warmup_queries": 1
+    },
+    {
+      "case_id": "tau_bert-base_encoder_secret_shared_exact",
+      "preset": "bert-base",
+      "truncation_mode": "exact",
+      "total_bits": 52,
+      "input_std": 0.25,
+      "dealer_device": "cuda",
+      "generated_output_device": "cuda",
+      "online_preproc_mode": "layer_stream",
+      "private_linear_mode": "secret_shared",
+      "private_linear_owner_rank": 0,
+      "seq_len": 128,
+      "batch_size": 1,
+      "frac_bits": 12,
+      "warmup_runs": 0,
+      "benchmark_runs": 1,
+      "fresh_query_runs": 1,
+      "setup_warmup_queries": 1
+    },
+    {
+      "case_id": "tau_bert-large_encoder_secret_shared_local",
+      "preset": "bert-large",
+      "truncation_mode": "local",
+      "total_bits": 60,
+      "input_std": 0.25,
+      "dealer_device": "cuda",
+      "generated_output_device": "cuda",
+      "online_preproc_mode": "layer_stream",
+      "private_linear_mode": "secret_shared",
+      "private_linear_owner_rank": 0,
+      "seq_len": 128,
+      "batch_size": 1,
+      "frac_bits": 12,
+      "warmup_runs": 0,
+      "benchmark_runs": 1,
+      "fresh_query_runs": 1,
+      "setup_warmup_queries": 1
+    },
+    {
+      "case_id": "tau_bert-large_encoder_secret_shared_exact",
+      "preset": "bert-large",
+      "truncation_mode": "exact",
+      "total_bits": 52,
+      "input_std": 0.25,
+      "dealer_device": "cuda",
+      "generated_output_device": "cuda",
+      "online_preproc_mode": "layer_stream",
+      "private_linear_mode": "secret_shared",
+      "private_linear_owner_rank": 0,
+      "seq_len": 128,
+      "batch_size": 1,
+      "frac_bits": 12,
+      "warmup_runs": 0,
+      "benchmark_runs": 1,
+      "fresh_query_runs": 1,
+      "setup_warmup_queries": 1
+    }
+  ],
+  "source_invariants": {
+    "checks": {
+      "runtime_offline_static_right_open_label": true,
+      "runtime_online_static_left_open_label": true,
+      "runtime_static_right_c_not_counted_as_online_material": true,
+      "runtime_records_base_and_masked_right": true,
+      "bert_preload_collects_static_right_specs": true,
+      "bert_runtime_prepares_static_right_specs": true,
+      "bert_query_key_value_ffn_in_use_norm_input_ring": true,
+      "bench_generates_static_right_payloads_per_query": true,
+      "bench_reports_effective_transport_and_theoretical_bytes": true,
+      "bench_theoretical_bytes_include_offline_and_online_preproc": true,
+      "bench_checks_generated_key_set": true
+    },
+    "match": true
+  },
+  "all_checks_pass": true
+}
