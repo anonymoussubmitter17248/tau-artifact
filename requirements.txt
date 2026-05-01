@@ -1,7 +1,11 @@
-numpy
-torch
-transformers
+numpy==2.0.2
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.57.6
 datasets==2.20.0
 evaluate==0.4.2
-sentencepiece
-scikit-learn
+sentencepiece==0.2.1
+scikit-learn==1.6.1
+sklearn==0.0
+openpyxl==3.1.5
+crypten==0.4.1

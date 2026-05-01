@@ -108,7 +108,7 @@ class RealPublicGPT2InferenceTest(unittest.TestCase):
         self.assertLess(float(diff.max().item()), 11.6)
         self.assertEqual(report["online_rounds"], 1200)
         self.assertEqual(report["online_bits_per_party"], 172515680)
-        self.assertEqual(report["preproc_storage_bits_per_party"], 2318562560)
+        self.assertEqual(report["preproc_storage_bits_per_party"], 1103828072)
 
 
 if __name__ == "__main__":

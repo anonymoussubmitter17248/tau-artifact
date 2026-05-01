@@ -39,7 +39,6 @@ from research_exploration.current_protocol_cost_workbook_model import (  # noqa:
 )
 
 REPORT_JSON = ROOT / "research_exploration" / "bert_accounting_alignment.json"
-REPORT_MD = ROOT / "research_exploration" / "bert_accounting_alignment.md"
 RUNTIME_PATH = ROOT / "real_mpc_code" / "runtime.py"
 BERT_RUNTIME_PATH = ROOT / "real_mpc_code" / "bert_inference.py"
 BERT_BENCH_PATH = ROOT / "real_mpc_code" / "benchmark_bert_e2e_subsetprods.py"
@@ -344,7 +343,13 @@ def _case_check(case) -> dict[str, object]:
         ring_bits=expected_ring_bits,
     )
     component_matches = []
-    for model_row, independent_row in zip(model.rows, independent_rows, strict=True):
+    if len(model.rows) != len(independent_rows):
+        return {
+            "case_id": case.case_id,
+            "match": False,
+            "reason": f"row count mismatch: model={len(model.rows)}, independent={len(independent_rows)}",
+        }
+    for model_row, independent_row in zip(model.rows, independent_rows):
         component_matches.append(
             {
                 "component": model_row.component,
@@ -395,51 +400,6 @@ def _validation_cases() -> list[PaperBertTimingCase]:
     return cases
 
 
-def _markdown_report(report: dict[str, object]) -> str:
-    lines = [
-        "# BERT Accounting Alignment Report",
-        "",
-        "This report checks the paper-facing BERT encoder-body accounting before expensive reruns.",
-        "",
-        "## Result",
-        "",
-        f"- BERT accounting checks: {'PASS' if report['all_checks_pass'] else 'FAIL'}",
-        "",
-        "## Cases",
-        "",
-        "| Case | Storage GB | Offline comm. GB | Online comm. GB | Rounds | Check |",
-        "|---|---:|---:|---:|---:|---|",
-    ]
-    for item in report["cases"]:
-        total = item["model_total"]
-        lines.append(
-            "| {case_id} | {storage:.3f} | {offline:.3f} | {online:.3f} | {rounds} | {status} |".format(
-                case_id=item["case_id"],
-                storage=total["preproc_storage_bits"] / (8 * 10**9),
-                offline=total["preproc_comm_bits"] / (8 * 10**9),
-                online=total["online_bits"] / (8 * 10**9),
-                rounds=total["rounds"],
-                status="PASS" if item["match"] else "FAIL",
-            )
-        )
-    lines.extend(
-        [
-            "",
-            "## Static Fixed-Weight Matmul",
-            "",
-            "The strict secret-shared fixed-weight path is checked as: offline open `F = W-B`; cache `base = C + AF`; online open `E = X-A`; output `base + EB + EF = XW`.",
-            "The accounting used here is one online opening of the left operand, one offline opening of the right operand, and stored online material `A`, `B`, `F`, and `base`.",
-            "",
-            "## Runtime Reporting",
-            "",
-            f"- Source-level runtime and benchmark reporting checks: {'PASS' if report['source_invariants']['match'] else 'FAIL'}",
-            "- The fresh timing rerun must still compare `effective_communication_bytes_per_party`, `transport_communication_bytes_per_party`, and `theoretical_communication_bytes_per_party` from the produced JSON.",
-            "",
-        ]
-    )
-    return "\n".join(lines)
-
-
 def main() -> None:
     validation_cases = _validation_cases()
     cases = [_case_check(case) for case in validation_cases]
@@ -451,7 +411,6 @@ def main() -> None:
         "all_checks_pass": all(item["match"] for item in cases) and bool(source_invariants["match"]),
     }
     REPORT_JSON.write_text(json.dumps(report, indent=2) + "\n")
-    REPORT_MD.write_text(_markdown_report(report) + "\n")
     print(json.dumps(report, indent=2))
     if not report["all_checks_pass"]:
         sys.exit(1)

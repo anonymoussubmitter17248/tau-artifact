@@ -79,12 +79,19 @@ class OfflineDealerOuterMulTargetRankTests(unittest.TestCase):
             mask_ring_bits=7,
             output_ring_bits=3,
         )
-        payload0 = dealer.export_payloads()[0]
+        payloads = dealer.export_payloads()
+        payload0 = payloads[0]
+        payload1 = payloads[1]
         self.assertIn("leaf/randbit/mask_bit_arith", payload0)
         self.assertNotIn("leaf/randbit_mask/mask_bit_arith", payload0)
         self.assertNotIn("leaf/randbit_output/mask_bit_arith", payload0)
-        stored = _payload_tensor(payload0, "leaf/randbit/mask_bit_arith")
-        self.assertTrue(torch.all((stored == 0) | (stored == -1)))
+        stored = self._reconstruct_unsigned_share(
+            payload0,
+            payload1,
+            key="leaf/randbit/mask_bit_arith",
+            ring_bits=3,
+        )
+        self.assertTrue(torch.all((stored == 0) | (stored == 1)))
 
     @unittest.skipIf(_IMPORT_ERROR is not None, f"offline dealer unavailable: {_IMPORT_ERROR}")
     def test_ltrand_preload_stores_single_r1_share(self) -> None:
@@ -101,11 +108,11 @@ class OfflineDealerOuterMulTargetRankTests(unittest.TestCase):
             include_small_ltz=True,
         )
         payload0 = dealer.export_payloads()[0]
-        self.assertIn("lt/ideal_r1", payload0)
-        self.assertNotIn("lt/ideal_r1_mask", payload0)
-        self.assertNotIn("lt/ideal_r1_output", payload0)
-        self.assertIn("lt/ideal_rhigh_bit", payload0)
-        stored_r1 = _payload_tensor(payload0, "lt/ideal_r1")
+        self.assertIn("lt/ideal_r1_mask", payload0)
+        self.assertIn("lt/ideal_r1_output", payload0)
+        self.assertNotIn("lt/ideal_r1", payload0)
+        self.assertIn("lt/ideal_rhigh", payload0)
+        stored_r1 = _payload_tensor(payload0, "lt/ideal_r1_output")
         self.assertEqual(tuple(stored_r1.shape), (2, 3))
 
 

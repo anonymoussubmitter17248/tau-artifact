@@ -27,7 +27,12 @@ from real_mpc_code.radix_softmax import (
     preload_radix_softmax_codeexp_pwdeg2_q3_p14_v2,
 )
 from real_mpc_code.runtime import PreprocCache, RealMPCSession
-from research_exploration.radix_softmax import DEFAULT_CODEEXP_CANDIDATE_EVAL, FixedPointCodeExp, RadixSoftmaxProtocol
+from research_exploration.radix_softmax import (
+    DEFAULT_CODEEXP_CANDIDATE_EVAL,
+    EXP8_FLATINV_RADIX_SOFTMAX_PROTOCOL_CONFIG,
+    FixedPointCodeExp,
+    RadixSoftmaxProtocol,
+)
 
 
 class RealRadixSoftmaxCodeExpPwdeg2Q3P14V2Test(unittest.TestCase):
@@ -40,7 +45,10 @@ class RealRadixSoftmaxCodeExpPwdeg2Q3P14V2Test(unittest.TestCase):
         self.exception_queue: queue.Queue = queue.Queue()
         self.result_queue: queue.Queue = queue.Queue()
         self.tmpdir = Path(tempfile.mkdtemp(prefix="real-radix-softmax-codeexp-v2-"))
-        self.config = RealRadixSoftmaxConfig.default(device="cpu")
+        self.config = RealRadixSoftmaxConfig(
+            protocol_config=EXP8_FLATINV_RADIX_SOFTMAX_PROTOCOL_CONFIG,
+            plain_protocol=RadixSoftmaxProtocol(EXP8_FLATINV_RADIX_SOFTMAX_PROTOCOL_CONFIG, device="cpu"),
+        )
         base = torch.linspace(-6.0, 6.0, 128, dtype=torch.float32)
         ripple = 0.25 * torch.sin(torch.linspace(0.0, 3.14159 * 4.0, 128, dtype=torch.float32))
         self.rows_plain = (base + ripple).view(1, 1, 128)
@@ -116,9 +124,9 @@ class RealRadixSoftmaxCodeExpPwdeg2Q3P14V2Test(unittest.TestCase):
         expected = self._plain_expected()
 
         self.assertTrue(torch.equal(revealed, expected))
-        self.assertEqual(report["online_rounds"] - report["rounds_by_label"].get("output_reveal", 0), 25)
-        self.assertEqual(report["online_bits_per_party"] - report["online_bits_by_label"].get("output_reveal", 0), 56070)
-        self.assertEqual(report["preproc_storage_bits_per_party"], 865166)
+        self.assertEqual(report["online_rounds"] - report["rounds_by_label"].get("output_reveal", 0), 28)
+        self.assertEqual(report["online_bits_per_party"] - report["online_bits_by_label"].get("output_reveal", 0), 56456)
+        self.assertEqual(report["preproc_storage_bits_per_party"], 756652)
 
 
 if __name__ == "__main__":

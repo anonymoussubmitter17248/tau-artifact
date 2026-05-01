@@ -25,6 +25,13 @@ from real_mpc_code.protocols import pi_truncate_mode_aware
 from real_mpc_code.runtime import PreprocCache, RealMPCSession, ars_shift, wrap_signed
 
 
+def _reset_crypten_thread_state() -> None:
+    try:
+        crypten.uninit()
+    except Exception:
+        pass
+
+
 class RealTruncationModesTest(unittest.TestCase):
     def _run_mul_public_mode(
         self,
@@ -57,6 +64,7 @@ class RealTruncationModesTest(unittest.TestCase):
             trunc_bits=12,
         )
         dealer.save(tmpdir)
+        _reset_crypten_thread_state()
 
         def _run_party(rank: int) -> None:
             try:
@@ -98,6 +106,7 @@ class RealTruncationModesTest(unittest.TestCase):
             results.sort(key=lambda item: item[0])
             return results[0][1], results[0][2]
         finally:
+            _reset_crypten_thread_state()
             shutil.rmtree(tmpdir, ignore_errors=True)
 
     def test_exact_and_probabilistic_modes_are_consistent(self) -> None:
@@ -150,6 +159,7 @@ class RealTruncationModesTest(unittest.TestCase):
             small_ltz_use_b2a=True,
         )
         dealer.save(tmpdir)
+        _reset_crypten_thread_state()
 
         def _run_party(rank: int) -> None:
             try:
@@ -195,6 +205,7 @@ class RealTruncationModesTest(unittest.TestCase):
             self.assertGreater(report["online_rounds"], 0)
             self.assertTrue(torch.equal(revealed, expected))
         finally:
+            _reset_crypten_thread_state()
             shutil.rmtree(tmpdir, ignore_errors=True)
 
 

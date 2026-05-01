@@ -100,7 +100,7 @@ class RealRadixSoftmaxTest(unittest.TestCase):
         self.assertLessEqual(int((revealed - expected).abs().max().item()), 1)
         self.assertEqual(report["online_rounds"], 32)
         self.assertEqual(report["online_bits_per_party"], 78965)
-        self.assertEqual(report["preproc_storage_bits_per_party"], 1411048)
+        self.assertEqual(report["preproc_storage_bits_per_party"], 698215)
 
 
 class RealRadixSoftmaxCausalSquareTest(unittest.TestCase):

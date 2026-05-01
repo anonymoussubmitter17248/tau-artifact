@@ -2176,7 +2176,6 @@ class RealMPCSession:
 
         from .protocols import load_ltrand_preproc, pi_truncate
 
-        small_ltz_use_b2a = True
         preproc = load_ltrand_preproc(
             self,
             prefix,

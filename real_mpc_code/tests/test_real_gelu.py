@@ -113,7 +113,7 @@ class RealGELUMultiThreadTest(unittest.TestCase):
         self.assertTrue(torch.equal(revealed, expected))
         self.assertEqual(report["online_rounds"], 7)
         self.assertEqual(report["online_bits_per_party"], 217 * numel)
-        self.assertEqual(report["preproc_storage_bits_per_party"], 3360 * numel)
+        self.assertEqual(report["preproc_storage_bits_per_party"], 10857)
 
 
 if __name__ == "__main__":
